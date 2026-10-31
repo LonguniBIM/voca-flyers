@@ -65,22 +65,23 @@ async function saveOne(e){
 }
 /* EMBED_REVIEW_GALLERY */
 function controls(D,prefs,readOnly,onDecision){
- const $=id=>document.getElementById(id),status=$('pictureCacheStatus');let busy=false,reviewQueue=Promise.resolve();
+ const $=id=>document.getElementById(id),status=$('pictureCacheStatus');let busy=false,dataGeneration=0;
  const chosen=()=>entries(D.illustrations,prefs().pictureReviews);
- async function report(){try{const c=await count(chosen());status.textContent=c.saved+' / '+c.total+' selected distinct picture files saved. All attached local review pictures are bundled with the offline app. Speech is separate.';}catch(e){status.textContent=e.message;}}
- $('checkPictureCache').addEventListener('click',report);
+ async function report(generation=dataGeneration){if(generation!==dataGeneration)return;try{const c=await count(chosen());if(generation!==dataGeneration)return;status.textContent=c.saved+' / '+c.total+' selected distinct picture files saved. All attached local review pictures are bundled with the offline app. Speech is separate.';}catch(e){if(generation===dataGeneration)status.textContent=e.message;}}
+ $('checkPictureCache').addEventListener('click',()=>report());
  $('downloadPictures').addEventListener('click',async()=>{
   if(busy||readOnly)return;
   if(!root.caches){status.textContent='Picture caching is unavailable here. Open the hosted HTTPS PWA.';return;}
-  const list=chosen();if(!confirm('Save '+list.length+' selected picture files for offline use? This contacts OpenMoji for missing approved images, but sends no learning history. Local replacements are served by this app.'))return;
+  const generation=dataGeneration,list=chosen();if(!confirm('Save '+list.length+' selected picture files for offline use? This contacts OpenMoji for missing approved images, but sends no learning history. Local replacements are served by this app.'))return;
   busy=true;$('downloadPictures').disabled=true;let index=0,done=0;const failed=[];
-  async function worker(){while(index<list.length){const e=list[index++];try{await saveOne(e);}catch(err){failed.push(e.word+': '+err.message);}done++;status.textContent='Checked '+done+' / '+list.length+' picture files. Failed: '+failed.length+'. Keep this page open.';}}
-  try{await Promise.all(Array.from({length:Math.min(4,list.length)},worker));await report();if(failed.length)status.textContent+=' '+failed.length+' download(s) failed. Press Save again to retry missing files. Examples: '+failed.slice(0,3).join('; ');}
-  catch(e){status.textContent='Picture save failed: '+e.message;}finally{busy=false;$('downloadPictures').disabled=readOnly;}
+  async function worker(){while(index<list.length){const e=list[index++];try{await saveOne(e);}catch(err){failed.push(e.word+': '+err.message);}done++;if(generation===dataGeneration)status.textContent='Checked '+done+' / '+list.length+' picture files. Failed: '+failed.length+'. Keep this page open.';}}
+  try{await Promise.all(Array.from({length:Math.min(4,list.length)},worker));await report(generation);if(failed.length&&generation===dataGeneration)status.textContent+=' '+failed.length+' download(s) failed. Press Save again to retry missing files. Examples: '+failed.slice(0,3).join('; ');}
+  catch(e){if(generation===dataGeneration)status.textContent='Picture save failed: '+e.message;}finally{busy=false;$('downloadPictures').disabled=readOnly;}
  });
  $('downloadPictures').disabled=readOnly;
  $('requestPersistent').addEventListener('click',async()=>{try{if(!navigator.storage?.persist)throw Error('Persistent-storage requests are not supported here.');const ok=await navigator.storage.persist();$('durableStatus').textContent=ok?'Persistent storage granted. This is not a backup; deleting website data still deletes history.':'Persistent storage was not granted. Keep regular JSON backups.';}catch(e){$('durableStatus').textContent=e.message;}});
- buildGallery(D,prefs,readOnly,onDecision);
+ let disposeGallery=buildGallery(D,prefs,readOnly,onDecision);
+ return {setData(next){dataGeneration++;disposeGallery();D=next;disposeGallery=buildGallery(D,prefs,readOnly,onDecision);status.textContent='Pictures have not been checked for this learning library.';}};
 }
 root.FlyersPictures={candidateRows,filterRows,catalogPayload,reviewPayload,missingRows,choose,validUrl,isLocal,urlFor,reviewKey,decision,candidates,label,info,entries,cached,source,count,saveOne,controls,cacheName:CACHE,providerPriority:PRIORITY};
 })(typeof globalThis!=='undefined'?globalThis:this);

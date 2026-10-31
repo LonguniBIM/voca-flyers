@@ -23,7 +23,7 @@ jobs:
           python scripts/sync-catalog.py --check
           python scripts/build-coverage.py --check
           python scripts/build-offline.py --check
-          node --test tests/illustrations.test.cjs
+          node --test tests/*.test.cjs
       - name: Install isolated browser-test dependencies
         run: |
           python -m venv "$RUNNER_TEMP/flyers-venv"
@@ -33,6 +33,8 @@ jobs:
         run: |
           "$RUNNER_TEMP/flyers-venv/bin/python" tests/browser_learning_flow.py --report "$RUNNER_TEMP/flyers-learning-flow.json"
           "$RUNNER_TEMP/flyers-venv/bin/python" tests/browser_illustrations.py --report "$RUNNER_TEMP/flyers-browser.json"
+          "$RUNNER_TEMP/flyers-venv/bin/python" tests/browser_picture_prompts.py --report "$RUNNER_TEMP/flyers-picture-prompts.json"
+          "$RUNNER_TEMP/flyers-venv/bin/python" tests/browser_library_packs.py --report "$RUNNER_TEMP/flyers-library-packs.json"
           echo '## Learning-flow checks' >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/flyers-learning-flow.json" >> "$GITHUB_STEP_SUMMARY"
           echo '## Native browser checks' >> "$GITHUB_STEP_SUMMARY"

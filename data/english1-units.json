@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "library_id": "english1-global-success-units-1-4",
+  "title": "Tiếng Anh 1 - Chia theo Unit",
+  "language": "en-GB",
+  "ui_language": "en-with-Vietnamese-meanings",
+  "source_notice": "Unit 1–4 titles, vocabulary, letters, sounds and communication patterns were transcribed from four user-supplied images labelled Tiếng Anh 1 / Global Success. This is a separate supplied-image study set, not a verified complete official syllabus. Vietnamese vocabulary meanings and English clues were authored for this app; example provenance is recorded per word. Original image artwork is not bundled.",
+  "source_kind": "user_supplied_images",
+  "source_images": [
+    {
+      "unit_number": 1,
+      "filename": "1WUpuksFldW8l0SI0H7Ekxa5CxeHeSje5UeK1eb0cBWqvqSBpJ38zDa20U5AbdGHgJT.jpg",
+      "sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd"
+    },
+    {
+      "unit_number": 2,
+      "filename": "1WUpuksFldW7K9NMezUu7U4aZDabaoTkUVwgd8qRiOf3D49tM1CFOOr9nx2pYGIjiNs.jpg",
+      "sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c"
+    },
+    {
+      "unit_number": 3,
+      "filename": "1WUpuksFldW8l0SI0H7EkxaBIi6q1HDjYdeGO5lw2GI5D3WjcODJ8n6Vt1vQGfb5pu2.jpg",
+      "sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9"
+    },
+    {
+      "unit_number": 4,
+      "filename": "1WUpuksFldW7K9NMezUu7U3pt2LGiCiQBLqTs5EbBFGeNDOhGX5BNM4z4aT8isZpaGR.jpg",
+      "sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9"
+    }
+  ],
+  "topics": [
+    {
+      "id": "ta1-unit-01",
+      "title": "Unit 1 - In the school playground",
+      "title_source": "Unit 1 - In the school playground",
+      "title_vi": "Ở sân chơi trường học",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 1,
+      "letter": "Bb",
+      "phoneme": "/b/",
+      "communication_patterns": [
+        "Hi, I'm Bill.",
+        "Hi, I'm Ba.",
+        "Bye, Bill."
+      ],
+      "source_ref": "User-supplied image / Unit 1",
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd"
+    },
+    {
+      "id": "ta1-unit-02",
+      "title": "Unit 2 - In the dining room",
+      "title_source": "Unit 2 - In the dining room",
+      "title_vi": "Trong phòng ăn",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 2,
+      "letter": "Cc",
+      "phoneme": "/k/",
+      "communication_patterns": [
+        "I have a car.",
+        "I have a cake.",
+        "I have a cup.",
+        "I have a cat."
+      ],
+      "source_ref": "User-supplied image / Unit 2",
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c"
+    },
+    {
+      "id": "ta1-unit-03",
+      "title": "Unit 3 - At the street market",
+      "title_source": "Unit 3 - At the street market",
+      "title_vi": "Ở chợ đường phố",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 3,
+      "letter": "Aa",
+      "phoneme": "/æ/",
+      "communication_patterns": [
+        "This is my bag.",
+        "This is my hat.",
+        "This is my apple.",
+        "This is my can."
+      ],
+      "source_ref": "User-supplied image / Unit 3",
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9"
+    },
+    {
+      "id": "ta1-unit-04",
+      "title": "Unit 4 - In the bedroom",
+      "title_source": "Unit 4 - In the bedroom",
+      "title_vi": "Trong phòng ngủ",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 4,
+      "letter": "Dd",
+      "phoneme": "/d/",
+      "communication_patterns": [
+        "This is a dog.",
+        "This is a duck.",
+        "This is a door.",
+        "This is a desk."
+      ],
+      "source_ref": "User-supplied image / Unit 4",
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9"
+    }
+  ],
+  "words": [
+    {
+      "id": "ta1-u01-bill",
+      "word": "Bill",
+      "meaning_vi": "Bill (tên riêng)",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-01"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-1-word-1"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 1",
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd",
+      "normalization": "literal",
+      "mode": "name_dictation",
+      "description_en": "Listen to the name and put the letters in order.",
+      "example_en": "Hi, I'm Bill.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "Tên riêng: nghe lại và ghép các chữ cái.",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u01-bill",
+      "illustration_source_id": null,
+      "audio_text": "Bill"
+    },
+    {
+      "id": "ta1-u01-book",
+      "word": "book",
+      "meaning_vi": "quyển sách",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-01"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-1-word-2"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 1",
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You read this. It has pages.",
+      "example_en": "I have a book.",
+      "example_origin": "Authored for this app; not printed in the supplied image.",
+      "hint_vi": "quyển sách",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u01-book",
+      "illustration_source_id": "p09-t2-r03-c1-w1"
+    },
+    {
+      "id": "ta1-u01-ball",
+      "word": "ball",
+      "meaning_vi": "quả bóng",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-01"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-1-word-3"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 1",
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You kick or throw this round toy.",
+      "example_en": "I have a ball.",
+      "example_origin": "Authored for this app; not printed in the supplied image.",
+      "hint_vi": "quả bóng",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u01-ball",
+      "illustration_source_id": "p13-t2-r02-c2-w1"
+    },
+    {
+      "id": "ta1-u01-bike",
+      "word": "bike",
+      "meaning_vi": "xe đạp",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-01"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-1-word-4"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 1",
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You ride this. It has two wheels and pedals.",
+      "example_en": "I have a bike.",
+      "example_origin": "Authored for this app; not printed in the supplied image.",
+      "hint_vi": "xe đạp",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u01-bike",
+      "illustration_source_id": "p13-t3-r02-c1-w1"
+    },
+    {
+      "id": "ta1-u02-cake",
+      "word": "cake",
+      "meaning_vi": "bánh ngọt",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-02"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-2-word-1"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 2",
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This sweet food is a birthday treat.",
+      "example_en": "I have a cake.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "bánh ngọt",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u02-cake",
+      "illustration_source_id": "p07-t1-r01-c1-w1"
+    },
+    {
+      "id": "ta1-u02-car",
+      "word": "car",
+      "meaning_vi": "ô tô",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-02"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-2-word-2"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 2",
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This road vehicle has four wheels.",
+      "example_en": "I have a car.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "ô tô",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u02-car",
+      "illustration_source_id": "p13-t3-r03-c1-w1"
+    },
+    {
+      "id": "ta1-u02-cup",
+      "word": "cup",
+      "meaning_vi": "cái cốc có quai",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-02"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-2-word-3"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 2",
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You drink from this small container with a handle.",
+      "example_en": "I have a cup.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "cái cốc có quai",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u02-cup",
+      "illustration_source_id": "p07-t1-r14-c3-w1"
+    },
+    {
+      "id": "ta1-u02-cat",
+      "word": "cat",
+      "meaning_vi": "con mèo",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-02"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-2-word-4"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 2",
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This pet says meow.",
+      "example_en": "I have a cat.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "con mèo",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u02-cat",
+      "illustration_source_id": "p02-t1-r03-c1-w1"
+    },
+    {
+      "id": "ta1-u03-apple",
+      "word": "apple",
+      "meaning_vi": "quả táo",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-03"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-3-word-1"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 3",
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This round fruit is red or green.",
+      "example_en": "This is my apple.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "quả táo",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u03-apple",
+      "illustration_source_id": "p06-t2-r02-c1-w1"
+    },
+    {
+      "id": "ta1-u03-hat",
+      "word": "hat",
+      "meaning_vi": "cái mũ",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-03"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-3-word-2"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 3",
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You wear this on your head.",
+      "example_en": "This is my hat.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "cái mũ",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u03-hat",
+      "illustration_source_id": "p05-t1-r03-c1-w1"
+    },
+    {
+      "id": "ta1-u03-bag",
+      "word": "bag",
+      "meaning_vi": "cái cặp",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-03"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-3-word-3"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 3",
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You carry your school things in this.",
+      "example_en": "This is my bag.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "cái cặp",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u03-bag",
+      "illustration_source_id": "p05-t1-r01-c1-w1"
+    },
+    {
+      "id": "ta1-u03-can",
+      "word": "can",
+      "meaning_vi": "cái lon đựng đồ uống",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-03"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-3-word-4"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 3",
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This metal container holds a drink.",
+      "example_en": "This is my can.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "cái lon đựng đồ uống",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u03-can",
+      "illustration_source_id": null,
+      "sense_note": "A metal drinks container, not the modal verb. The supplied card also shows a cat behind the container; its printed target is can."
+    },
+    {
+      "id": "ta1-u04-duck",
+      "word": "duck",
+      "meaning_vi": "con vịt",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-04"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-4-word-1"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 4",
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This bird swims and says quack.",
+      "example_en": "This is a duck.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "con vịt",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u04-duck",
+      "illustration_source_id": "p02-t1-r05-c1-w1"
+    },
+    {
+      "id": "ta1-u04-dog",
+      "word": "dog",
+      "meaning_vi": "con chó",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-04"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-4-word-2"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 4",
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This pet barks.",
+      "example_en": "This is a dog.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "con chó",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u04-dog",
+      "illustration_source_id": "p02-t1-r04-c2-w1"
+    },
+    {
+      "id": "ta1-u04-door",
+      "word": "door",
+      "meaning_vi": "cái cửa",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-04"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-4-word-3"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 4",
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You open this to enter a room.",
+      "example_en": "This is a door.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "cái cửa",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u04-door",
+      "illustration_source_id": "p03-t1-r07-c1-w1"
+    },
+    {
+      "id": "ta1-u04-desk",
+      "word": "desk",
+      "meaning_vi": "bàn học",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied vocabulary cards do not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-04"
+      ],
+      "source_entry_ids": [
+        "user-image-unit-4-word-4"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied image / Unit 4",
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You sit at this table to write.",
+      "example_en": "This is a desk.",
+      "example_origin": "Transcribed from the supplied image.",
+      "hint_vi": "bàn học",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
+      "illustration_key": "ta1-u04-desk",
+      "illustration_source_id": "p03-t1-r06-c2-w1"
+    }
+  ],
+  "fingerprint": "e687954bcdcd8c119699"
+}

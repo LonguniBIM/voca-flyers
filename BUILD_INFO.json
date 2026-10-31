@@ -1,5 +1,5 @@
 {
-  "version": "fd3445ccc2946898",
+  "version": "d314e5648afd1c25",
   "offline_shell_files": [
     "index.html",
     "Rise_Voca_Flyers.html",
@@ -17,6 +17,7 @@
     "assets/licenses/OpenMoji-LICENSE.txt",
     "assets/licenses/Mulberry-LICENSE.txt",
     "data/image-coverage.csv",
+    "data/english1-units.json",
     "assets/illustrations/cupboard-91ff81b87098.svg",
     "assets/illustrations/mdi-airport-b296e4e7ffd4.svg",
     "assets/illustrations/mdi-balcony-df3ac71bc9be.svg",
@@ -449,5 +450,16 @@
       "Mulberry Symbols": 169
     }
   },
-  "release": "illustrations-v3"
+  "release": "picture-prompts-and-english1-units",
+  "learning_libraries": [
+    {
+      "library_id": "flyers-user-word-list-17p",
+      "records": 954
+    },
+    {
+      "library_id": "english1-global-success-units-1-4",
+      "records": 16,
+      "units": 4
+    }
+  ]
 }

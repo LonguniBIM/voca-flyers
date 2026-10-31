@@ -23,9 +23,10 @@ function buildGallery(D,prefs,readOnly,onDecision){
  const nav=document.createElement('div');nav.className='review-actions';const prev=document.createElement('button'),next=document.createElement('button'),counter=document.createElement('span');prev.id='pictureReviewPrev';next.id='pictureReviewNext';counter.id='pictureReviewPage';counter.setAttribute('role','status');prev.textContent='Previous pictures';next.textContent='Next pictures';nav.append(prev,counter,next);panel.append(nav);
  const exports=document.createElement('div');exports.className='review-actions';
  function exportButton(id,text,fn){const b=document.createElement('button');b.id=id;b.textContent=text;b.addEventListener('click',fn);exports.append(b);}
- exportButton('exportPictureReviews','Export all image reviews (JSON)',()=>downloadJson('Flyers_Image_Reviews_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',reviewPayload(D,prefs())));
- exportButton('exportCatalog','Export library + images (JSON)',()=>downloadJson('Flyers_Library_With_Images.json',catalogPayload(D)));
- exportButton('exportMissingPictures','Export words still missing images (JSON)',()=>downloadJson('Flyers_Missing_Illustrations.json',{schema_version:1,library_fingerprint:D.library.fingerprint,scope:'All vocabulary senses with no candidate; names excluded.',words:missingRows(D)}));
+ const exportPrefix=D.unitBased?'English1':'Flyers';
+ exportButton('exportPictureReviews','Export all image reviews (JSON)',()=>downloadJson(exportPrefix+'_Image_Reviews_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',reviewPayload(D,prefs())));
+ exportButton('exportCatalog','Export library + images (JSON)',()=>downloadJson(exportPrefix+'_Library_With_Images.json',catalogPayload(D)));
+ exportButton('exportMissingPictures','Export words still missing images (JSON)',()=>downloadJson(exportPrefix+'_Missing_Illustrations.json',{schema_version:1,library_fingerprint:D.library.fingerprint,scope:'All vocabulary senses with no candidate; names excluded.',words:missingRows(D)}));
  panel.append(exports);host.before(panel);
  function dispose(){generation++;for(const u of urls)URL.revokeObjectURL(u);urls.clear();host.replaceChildren();}
  function render(){
@@ -63,4 +64,5 @@ function buildGallery(D,prefs,readOnly,onDecision){
  }
  for(const[input,key]of [[topic,'topic'],[provider,'provider'],[status,'status'],[search,'search']])input.addEventListener(key==='search'?'input':'change',()=>{filters[key]=input.value;page=0;render();});
  prev.addEventListener('click',()=>{page--;render();});next.addEventListener('click',()=>{page++;render();});render();
+ return ()=>{dispose();panel.remove();};
 }

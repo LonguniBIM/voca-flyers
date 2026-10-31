@@ -3,12 +3,39 @@
 An offline-capable, topic-based English word builder for phones, tablets, and computers. The source vocabulary, clues, original topic membership, stable IDs, first-correct scoring, and local history schema are preserved.
 
 ## Learn and resume
-Choose topics and 5 / 10 / 15 / 20 / All, or a custom count. Listen, arrange letters, retry, use Hint or Skip. Correct answers are spoken automatically. Skip reveals the answer and waits for **Next word** while remaining recorded as skipped, not solved. A new session avoids duplicate spellings. Save & pause and Resume keep the original session settings and progress. Pictures appear only after a correct response or an explicit Skip, never as answer leaks.
+Choose topics and 5 / 10 / 15 / 20 / All, or a custom count. Listen, arrange letters, retry, use Hint or Skip. Correct answers are spoken automatically. Skip reveals the answer and waits for **Next word** while remaining recorded as skipped, not solved. A new session avoids duplicate spellings. Save & pause and Resume keep the original session settings and progress. By default, pictures appear after a correct response or an explicit Skip.
+
+### Show picture before answering
+
+Enable **Set your session > Show picture before answering** before starting a session to show an approved illustration above the letter tiles. The word, Vietnamese meaning, example and **Hear the word** remain hidden until the learner solves or skips the question. This option is separate from **Practice mode** and **Automatically read each clue**; turn off automatic reading to let the learner look first.
+
+The option starts off and remembers the preferred setting for new sessions on this device. An unfinished session keeps its original setting through pause, reload, resume and history backup/restore, even when the preference for future sessions changes. Older sessions without this setting retain the original behavior.
+
+Only existing approved, meaning-matched pictures are eligible. Unreviewed or rejected candidates never become approved by enabling the option. If a picture is missing, unavailable offline or fails to load, the normal **Listen**, **Show question** and letter controls remain usable. Name dictation does not show a picture. Save approved OpenMoji pictures for offline use before a session; bundled local pictures still require their existing individual approval.
+
+History records picture support only after a preview actually displays. Previewing creates no answer attempt, success or Hint event. Reports and CSV/JSON exports identify pictures seen before answering and solved responses with picture support; those responses are excluded from **audio-only first try**. Existing first-correct snapshots and legacy backups are preserved.
+
+## Tiếng Anh 1 - Chia theo Unit
+
+Use **Learning library / Bộ từ** to choose the original **Flyers** library or **Tiếng Anh 1 - Chia theo Unit**. The new library contains the four supplied Unit word cards:
+
+| Unit | Topic | Words |
+|---|---|---|
+| 1 | In the school playground | Bill, book, ball, bike |
+| 2 | In the dining room | cake, car, cup, cat |
+| 3 | At the street market | apple, hat, bag, can |
+| 4 | In the bedroom | duck, dog, door, desk |
+
+Each Unit has four targets. Unit 1 starts selected with a four-word session; choose another Unit or **All units** and adjust the word count as needed. Bill is name dictation, and can is a drinks-container noun. The letter, sound and communication sentences from each supplied image are available under **Library & source**. This package covers only the four supplied images, not a complete textbook or verified official syllabus.
+
+The original 954 Flyers records, identifiers and history remain unchanged. English 1 uses its own library and word identifiers, so identical spellings do not share mastery or review results. Topic/Unit selections and session sizes are remembered separately. **Learning history**, **Library & source**, filtered CSVs and content exports follow the selected library; **Back up all history (JSON)** includes both libraries and any unfinished session. **Resume** restores the unfinished session's library and its own picture setting. There is still one unfinished session at a time across the app.
+
+The new source file is `data/english1-units.json`, embedded in the HTML and included in the offline cache. Eight matching existing approved illustrations are reused. Six local picture candidates (ball, cake, cup, hat, bag and desk) require approval for their English 1 word records in **Review replacement illustrations**. Can has no exact picture mapping; Bill uses listening dictation. Existing Flyers candidate approvals do not silently approve the new Unit records. The selected-library catalog export includes these image references and source metadata. See `docs/ENGLISH1_UNITS.md` for transcription and provenance details.
 
 ## Illustration expansion
 Open **Library & source > Review replacement illustrations**. Filter by Topic, Source, Review status, and word or Vietnamese meaning. The gallery uses 24-card pages. Select **Preview local picture**, then **Approve for lessons** or **Reject / stop using**. Image-loading failures disable approval. Review does not create sessions, attempts, or mastery.
 
-The existing 170 user-approved OpenMoji mappings are unchanged. There are 469 attached candidates in total: the original two replacements and 467 additional word/sense mappings. These candidates are NOT automatically approved. The 263 remaining vocabulary meanings without a suitable candidate stay explicitly missing; 52 proper names are excluded from illustration coverage. See `docs/IMAGE_COVERAGE.md` and `data/image-coverage.json` for auditable counts.
+The existing 170 user-approved OpenMoji mappings in the Flyers library are unchanged. Flyers has 469 attached candidates in total: the original two replacements and 467 additional word/sense mappings. These candidates are NOT automatically approved. The 263 remaining vocabulary meanings without a suitable candidate stay explicitly missing; 52 proper names are excluded from illustration coverage. See `docs/IMAGE_COVERAGE.md` and `data/image-coverage.json` for auditable Flyers counts.
 
 OpenMoji remains primary. Explicit selected fallback images use Pictogrammers Material Design Icons, Mulberry Symbols by Steve Lee, and the original Streamline toothpaste illustration. These are separate libraries; Pictogrammers MDI is not Google Material Symbols. The two rejected ARASAAC references are never requested. New truck and Moon replacements require a fresh approval; their old rejected images cannot reappear.
 
@@ -52,8 +79,11 @@ python scripts/build-offline.py
 python scripts/sync-catalog.py --check
 python scripts/build-coverage.py --check
 python scripts/build-offline.py --check
-node --test tests/illustrations.test.cjs
+node --test tests/*.test.cjs
+python tests/browser_learning_flow.py --report /temporary/path/learning-flow-report.json
 python tests/browser_illustrations.py --report /temporary/path/browser-report.json
+python tests/browser_picture_prompts.py --report /temporary/path/picture-prompts-report.json
+python tests/browser_library_packs.py --report /temporary/path/library-packs-report.json
 ```
 
 On Windows with installed Edge, add `--channel msedge` to the browser test. Tests use disposable profiles and never touch learner browser data. Physical iOS/Android installation and actual audible speech still require real-device checks.
