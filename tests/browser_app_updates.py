@@ -102,7 +102,7 @@ try:
         other.goto(url)
         other.wait_for_function("window.FlyersAppStatus")
         page.locator('#updateAppNow').click()
-        page.wait_for_function("document.getElementById('pwaUpdateStatus').textContent.includes('Close other Voca Flyers')")
+        page.wait_for_function("document.getElementById('pwaUpdateStatus').textContent.includes('Close other Voca Flyers tabs and app windows, then retry here.') && !document.getElementById('pwaUpdateDialog').open && !document.getElementById('updateAppNow').disabled")
         check(page.locator('body').get_attribute('data-test-release') == '1', 'second open window blocks activation')
         other.close()
         page.evaluate("()=>{window.__setMeta=FlyersStore.prototype.setMeta;FlyersStore.prototype.setMeta=async()=>{throw Error('Simulated storage failure');};}")
