@@ -3,6 +3,7 @@
 import argparse
 import http.server
 import json
+import re
 import threading
 from pathlib import Path
 
@@ -93,15 +94,16 @@ try:
         check(page.locator('#learningLibrary').input_value() == FLYERS,
               'a fresh profile starts with the original Flyers library')
         page.locator('#learningLibrary').select_option(ENGLISH1)
-        check(page.locator('#topicCards input').count() == 4,
-              'English 1 has four separate Unit cards')
+        check(page.locator('#topicCards input').evaluate_all('(items)=>items.map(i=>i.value)')
+              == ['ta1-unit-01', 'ta1-unit-02', 'ta1-unit-03', 'ta1-unit-04', 'ta1-unit-06', 'ta1-unit-07', 'ta1-unit-08'],
+              'English 1 has seven supplied Unit cards without inventing Unit 5')
         check(page.locator('#topicCards input:checked').evaluate_all('(items)=>items.map(i=>i.value)') == ['ta1-unit-01'],
               'English 1 initially selects only Unit 1')
         check(page.locator('#sessionSize').input_value() == '4' and page.locator('#availableCount').inner_text() == '4',
               'the initial English 1 lesson is a manageable four-word Unit')
         page.locator('#allTopics').click()
-        check(page.locator('#topicCards input:checked').count() == 4 and page.locator('#availableCount').inner_text() == '16',
-              'All Units offers the sixteen supplied words without Flyers words')
+        check(page.locator('#topicCards input:checked').count() == 7 and page.locator('#availableCount').inner_text() == '44',
+              'All Units offers the forty-four supplied targets without Flyers words')
         page.locator('[data-view=library]').click()
         check(page.locator('#unitReference').is_visible(),
               'English 1 shows its letter sound and communication reference')
@@ -111,13 +113,30 @@ try:
         english_library = download_json(page, '#exportLibrary')
         check(english_library['library_id'] == ENGLISH1 and english_library['title'] == 'Tiếng Anh 1 - Chia theo Unit',
               'library JSON export names the selected English 1 library')
+        check('7 UNITS' in page.locator('#libraryEyebrow').inner_text(),
+              'the English 1 library heading reflects the seven available Units')
         expected = {'ta1-unit-01': ['Bill', 'book', 'ball', 'bike'],
                     'ta1-unit-02': ['cake', 'car', 'cup', 'cat'],
                     'ta1-unit-03': ['apple', 'hat', 'bag', 'can'],
-                    'ta1-unit-04': ['duck', 'dog', 'door', 'desk']}
+                    'ta1-unit-04': ['duck', 'dog', 'door', 'desk'],
+                    'ta1-unit-06': ['pen', 'pencil', 'bell', 'red'],
+                    'ta1-unit-07': ['girl', 'gate', 'garden', 'goat'],
+                    'ta1-unit-08': ['sunshine', 'cloud', 'clouds', 'rain', 'snow', 'storm', 'thunder', 'lightning', 'heavy', 'light', 'flood', 'drought', 'snowstorm', 'shall', 'may', 'might', 'could', "couldn't", 'should', "shouldn't"]}
         check(all([w['word'] for w in english_library['words'] if unit in w['topic_ids']] == words
                   for unit, words in expected.items()),
-              'downloaded English 1 vocabulary matches all four supplied Unit word sets')
+              'downloaded English 1 vocabulary matches all seven supplied Unit word sets')
+        check('Grammar / Ngữ pháp' in reference and 'Should / shouldn’t' in reference, 'Unit 8 grammar reference is visible')
+        for unit_id in ['ta1-unit-06', 'ta1-unit-07']:
+            topic = next(t for t in english_library['topics'] if t['id'] == unit_id)
+            unit_reference = page.locator('#unitReferenceBody article').filter(
+                has=page.get_by_role('heading', name=topic['title'], exact=True)).inner_text()
+            check(all(re.search(r'\b' + re.escape(word) + r'\b', unit_reference)
+                      for word in expected[unit_id]),
+                  f'{unit_id} reference shows all four supplied vocabulary words')
+            check('undefined' not in unit_reference and 'null' not in unit_reference
+                  and all(topic.get(field) or label not in unit_reference
+                          for field, label in [('letter', 'Chữ cái:'), ('phoneme', 'Âm:')]),
+                  f'{unit_id} reference omits missing letter and sound fields cleanly')
         check(next(w for w in english_library['words'] if w['word'] == 'Bill')['mode'] == 'name_dictation'
               and 'lon' in next(w for w in english_library['words'] if w['word'] == 'can')['meaning_vi'],
               'Bill is a name and can means a container in the exported library')
@@ -340,6 +359,58 @@ try:
         check(start_page.locator('#historyTable tbody tr').count() == 0,
               'the delayed-start session does not leak into Flyers history')
         start_context.close()
+
+        new_units_context = browser.new_context(service_workers='block')
+        new_units_page = new_units_context.new_page()
+        new_units_page.goto(url, wait_until='networkidle')
+        ready(new_units_page)
+        new_units_page.locator('#learningLibrary').select_option(ENGLISH1)
+        new_units_page.locator('#autolisten').uncheck()
+        for unit_id, word_prefix in [('ta1-unit-06', 'ta1-u06-'), ('ta1-unit-07', 'ta1-u07-')]:
+            new_units_page.locator('[data-view=home]').click()
+            new_units_page.locator('#clearTopics').click()
+            new_units_page.locator(f'#topicCards input[value="{unit_id}"]').check()
+            new_units_page.locator('#sessionSize').fill('4')
+            check(new_units_page.locator('#availableCount').inner_text() == '4'
+                  and new_units_page.locator('#topicCards input:checked').count() == 1,
+                  f'{unit_id} can be selected as its own four-word lesson')
+            new_units_page.locator('#start').click()
+            new_units_page.locator('#game').wait_for(state='visible')
+            new_units_page.locator('#pool button:not([disabled])').first.click()
+            saved_letter = new_units_page.locator('#slots .filled').first.inner_text()
+            new_units_page.locator('#pause').click()
+            new_units_page.wait_for_function('!FlyersAppStatus().pending')
+            new_units_page.reload(wait_until='networkidle')
+            ready(new_units_page)
+            new_units_page.locator('#resume').click()
+            new_units_page.locator('#game').wait_for(state='visible')
+            check(new_units_page.locator('#learningLibrary').input_value() == ENGLISH1
+                  and new_units_page.locator('#questionNumber').inner_text() == 'Question 1 / 4'
+                  and new_units_page.locator('#slots .filled').first.inner_text() == saved_letter,
+                  f'{unit_id} resumes its original question and partial answer after reload')
+            unit_answers = []
+            for _ in range(4):
+                new_units_page.locator('#skip').click()
+                new_units_page.locator('#answerBox').wait_for(state='visible')
+                unit_answers.append(new_units_page.locator('#correctWord').inner_text())
+                new_units_page.locator('#next').click()
+            new_units_page.locator('#detail').wait_for(state='visible')
+            check(set(unit_answers) == set(expected[unit_id]),
+                  f'{unit_id} lesson contains exactly the four supplied new words')
+            unit_report = download_json(new_units_page, '#exportSessionJson')
+            check(unit_report['libraryId'] == ENGLISH1 and len(unit_report['rows']) == 4
+                  and all(row['wordId'].startswith(word_prefix) and row['topicId'] == unit_id
+                          for row in unit_report['rows']),
+                  f'{unit_id} report preserves its separate word and topic identities')
+        new_units_page.locator('#detailBack').click()
+        check(new_units_page.locator('#historyTable tbody tr').count() == 2,
+              'both new Unit lessons appear in the existing English 1 history')
+        new_unit_backup = download_json(new_units_page, '#exportHistory')
+        check(len(new_unit_backup['sessions']) == 2
+              and {tuple(s['selectedTopicIds']) for s in new_unit_backup['sessions']}
+              == {('ta1-unit-06',), ('ta1-unit-07',)},
+              'full backup preserves both new Unit sessions with their selected topics')
+        new_units_context.close()
         browser.close()
 finally:
     server.shutdown()

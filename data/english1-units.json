@@ -4,8 +4,8 @@
   "title": "Tiếng Anh 1 - Chia theo Unit",
   "language": "en-GB",
   "ui_language": "en-with-Vietnamese-meanings",
-  "source_notice": "Unit 1–4 titles, vocabulary, letters, sounds and communication patterns were transcribed from four user-supplied images labelled Tiếng Anh 1 / Global Success. This is a separate supplied-image study set, not a verified complete official syllabus. Vietnamese vocabulary meanings and English clues were authored for this app; example provenance is recorded per word. Original image artwork is not bundled.",
-  "source_kind": "user_supplied_images",
+  "source_notice": "Unit 1–4 titles, vocabulary, letters, sounds and communication patterns were transcribed from four user-supplied images labelled Tiếng Anh 1 / Global Success. Unit 6 and Unit 7 vocabulary and Lesson 1 labels were transcribed from two user-supplied writing worksheets in PDF format; these PDFs do not provide contextual unit titles, letter/sound labels or example sentences. No Unit 5 source was supplied. This is a separate study set from the supplied sources, not a verified complete official syllabus. Vietnamese vocabulary meanings and English clues were authored for this app; example provenance is recorded per word. Original source artwork is not bundled. Unit 8 vocabulary and modal verbs were supplied as text; the descriptive title, explanations and examples are authored. Cloud(s) is practiced in singular and plural forms.",
+  "source_kind": "user_supplied_images_pdfs_and_text",
   "source_images": [
     {
       "unit_number": 1,
@@ -119,6 +119,78 @@
       ],
       "source_ref": "User-supplied image / Unit 4",
       "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9"
+    },
+    {
+      "id": "ta1-unit-06",
+      "title": "Unit 6 - Lesson 1",
+      "title_source": "Unit 6 - Lesson 1",
+      "title_vi": "Unit 6 - Bài 1",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [
+        1
+      ],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 6,
+      "lesson_number": 1,
+      "communication_patterns": [],
+      "source_ref": "User-supplied PDF / Unit 6 / page 1",
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262"
+    },
+    {
+      "id": "ta1-unit-07",
+      "title": "Unit 7 - Lesson 1",
+      "title_source": "Unit 7 - Lesson 1",
+      "title_vi": "Unit 7 - Bài 1",
+      "title_vi_origin": "Authored Vietnamese translation.",
+      "kind": "vocabulary",
+      "pages": [
+        1
+      ],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 7,
+      "lesson_number": 1,
+      "communication_patterns": [],
+      "source_ref": "User-supplied PDF / Unit 7 / page 1",
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d"
+    },
+    {
+      "id": "ta1-unit-08",
+      "title": "Unit 8 - Weather and Modal Verbs",
+      "title_source": null,
+      "title_vi": "Thời tiết và động từ khuyết thiếu",
+      "title_vi_origin": "Authored descriptive title based on parent-supplied content.",
+      "kind": "vocabulary",
+      "pages": [],
+      "source_entry_count": 12,
+      "target_count": 20,
+      "distinct_answers": 20,
+      "unit_number": 8,
+      "communication_patterns": [],
+      "grammar_targets": [
+        "shall",
+        "may",
+        "might",
+        "could",
+        "couldn't",
+        "should",
+        "shouldn't"
+      ],
+      "grammar_notes": [
+        "Shall we + base verb? — đề nghị: Shall we go inside?",
+        "May + base verb — khả năng hoặc xin phép: It may rain. May I open the window?",
+        "Might + base verb — khả năng chưa chắc chắn: It might snow.",
+        "Could / couldn’t + base verb — khả năng trong quá khứ: I could swim. I couldn’t swim then. Could cũng diễn tả khả năng: It could rain.",
+        "Should / shouldn’t + base verb — lời khuyên: You should take an umbrella. You shouldn’t play outside during a storm.",
+        "Sau động từ khuyết thiếu dùng động từ nguyên mẫu không to."
+      ],
+      "source_ref": "User-supplied text / Unit 8",
+      "source_vocabulary": "sunshine, cloud(s), rain, snow, storm, thunder, lightning; heavy, light; flood, drought, snowstorm",
+      "source_grammar": "shall, may, might, could(n’t), should(n’t)"
     }
   ],
   "words": [
@@ -523,7 +595,739 @@
       "teaching_content_origin": "Vocabulary labels are transcribed from the supplied image; English clues and Vietnamese meanings are authored for this app. See example_origin for the example.",
       "illustration_key": "ta1-u04-desk",
       "illustration_source_id": "p03-t1-r06-c2-w1"
+    },
+    {
+      "id": "ta1-u06-pen",
+      "word": "pen",
+      "meaning_vi": "bút mực",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-06"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-6-page-1-word-1"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 6 / page 1",
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You write with this tool using ink.",
+      "example_en": "This is my pen.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "bút mực",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u06-pen",
+      "illustration_source_id": "p10-t1-r06-c3-w1"
+    },
+    {
+      "id": "ta1-u06-pencil",
+      "word": "pencil",
+      "meaning_vi": "bút chì",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-06"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-6-page-1-word-2"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 6 / page 1",
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You write with this tool. You can rub out its marks.",
+      "example_en": "I have a pencil.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "bút chì",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u06-pencil",
+      "illustration_source_id": "p10-t1-r06-c3-w2"
+    },
+    {
+      "id": "ta1-u06-bell",
+      "word": "bell",
+      "meaning_vi": "cái chuông",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-06"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-6-page-1-word-3"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 6 / page 1",
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You ring this to make a ding-dong sound.",
+      "example_en": "The bell is ringing.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "cái chuông",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u06-bell",
+      "illustration_source_id": null
+    },
+    {
+      "id": "ta1-u06-red",
+      "word": "red",
+      "meaning_vi": "màu đỏ",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-06"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-6-page-1-word-4"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 6 / page 1",
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This is the colour of a ripe tomato.",
+      "example_en": "My bag is red.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "màu đỏ",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u06-red",
+      "illustration_source_id": "p01-t2-r02-c1-w1"
+    },
+    {
+      "id": "ta1-u07-girl",
+      "word": "girl",
+      "meaning_vi": "bé gái",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-07"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-7-page-1-word-1"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 7 / page 1",
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "She is a young child.",
+      "example_en": "The girl is reading.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "bé gái",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u07-girl",
+      "illustration_source_id": "p05-t2-r02-c2-w2"
+    },
+    {
+      "id": "ta1-u07-gate",
+      "word": "gate",
+      "meaning_vi": "cái cổng",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-07"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-7-page-1-word-2"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 7 / page 1",
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "You open this to go through a fence.",
+      "example_en": "Please close the gate.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "cái cổng",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u07-gate",
+      "illustration_source_id": "p04-t1-r02-c1-w1"
+    },
+    {
+      "id": "ta1-u07-garden",
+      "word": "garden",
+      "meaning_vi": "khu vườn",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-07"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-7-page-1-word-3"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 7 / page 1",
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This outdoor place has grass, flowers and plants.",
+      "example_en": "We play in the garden.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "khu vườn",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u07-garden",
+      "illustration_source_id": "p03-t1-r07-c3-w1"
+    },
+    {
+      "id": "ta1-u07-goat",
+      "word": "goat",
+      "meaning_vi": "con dê",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied worksheet does not print Vietnamese definitions.",
+      "topic_ids": [
+        "ta1-unit-07"
+      ],
+      "source_entry_ids": [
+        "user-pdf-unit-7-page-1-word-4"
+      ],
+      "source_pages": [
+        1
+      ],
+      "source_ref": "User-supplied PDF / Unit 7 / page 1",
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This farm animal has horns and a little beard.",
+      "example_en": "The goat eats grass.",
+      "example_origin": "Authored for this app; not printed in the supplied PDF.",
+      "hint_vi": "con dê",
+      "teaching_content_origin": "Vocabulary labels are transcribed from the supplied PDF; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u07-goat",
+      "illustration_source_id": "p02-t1-r06-c3-w1"
+    },
+    {
+      "id": "ta1-u08-sunshine",
+      "word": "sunshine",
+      "meaning_vi": "ánh nắng",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-1"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Bright rays from the sun on a clear day.",
+      "example_en": "We enjoy the sunshine.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "ánh nắng",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-sunshine",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-cloud",
+      "word": "cloud",
+      "meaning_vi": "đám mây",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-2"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "explicit singular/plural forms",
+      "mode": "description",
+      "description_en": "One white or grey shape in the sky made of tiny water drops.",
+      "example_en": "A cloud covers the sun.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "đám mây",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-cloud",
+      "illustration_source_id": "p14-t2-r02-c1-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-clouds",
+      "word": "clouds",
+      "meaning_vi": "những đám mây",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-3"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "explicit singular/plural forms",
+      "mode": "description",
+      "description_en": "More than one white or grey shape floating in the sky.",
+      "example_en": "Dark clouds are coming.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "những đám mây",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-clouds",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-rain",
+      "word": "rain",
+      "meaning_vi": "mưa",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-4"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Drops of water falling from the sky.",
+      "example_en": "It may rain tomorrow.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "mưa",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-rain",
+      "illustration_source_id": "p14-t2-r03-c1-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-snow",
+      "word": "snow",
+      "meaning_vi": "tuyết",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-5"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Soft white flakes falling from the sky when it is cold.",
+      "example_en": "It might snow tonight.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "tuyết",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-snow",
+      "illustration_source_id": "p14-t2-r04-c2-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-storm",
+      "word": "storm",
+      "meaning_vi": "cơn bão, giông",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-6"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A period of bad weather with strong winds and often rain.",
+      "example_en": "A storm is coming.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "cơn bão, giông",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-storm",
+      "illustration_source_id": "p14-t2-r07-c2-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-thunder",
+      "word": "thunder",
+      "meaning_vi": "tiếng sấm",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-7"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A loud booming sound you hear during a storm.",
+      "example_en": "I heard thunder last night.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "tiếng sấm",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-thunder",
+      "illustration_source_id": "p14-t2-r07-c3-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-lightning",
+      "word": "lightning",
+      "meaning_vi": "tia chớp",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-8"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A bright flash in the sky during a storm.",
+      "example_en": "We saw lightning in the sky.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "tia chớp",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-lightning",
+      "illustration_source_id": "p14-t2-r08-c1-w1",
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-heavy",
+      "word": "heavy",
+      "meaning_vi": "to, mạnh (mưa)",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-9"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This describes rain falling very hard in large amounts.",
+      "example_en": "There may be heavy rain today.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "to, mạnh (mưa)",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-heavy",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-light",
+      "word": "light",
+      "meaning_vi": "nhẹ (mưa)",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-10"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This describes rain falling gently in small amounts.",
+      "example_en": "There is light rain outside.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "nhẹ (mưa)",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-light",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-flood",
+      "word": "flood",
+      "meaning_vi": "lũ lụt",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-11"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Water covers land that is normally dry.",
+      "example_en": "The flood covered the road.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "lũ lụt",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-flood",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-drought",
+      "word": "drought",
+      "meaning_vi": "hạn hán",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-12"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A long period with very little rain and very dry ground.",
+      "example_en": "The drought lasted for months.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "hạn hán",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-drought",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-snowstorm",
+      "word": "snowstorm",
+      "meaning_vi": "bão tuyết",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-13"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A storm with falling white flakes and strong winds.",
+      "example_en": "We stayed inside during the snowstorm.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "bão tuyết",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-snowstorm",
+      "illustration_source_id": null,
+      "target_kind": "vocabulary"
+    },
+    {
+      "id": "ta1-u08-shall",
+      "word": "shall",
+      "meaning_vi": "dùng để đề nghị",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-14"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A modal verb used to make suggestions in questions with we.",
+      "example_en": "Shall we go inside?",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "dùng để đề nghị",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-shall",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-may",
+      "word": "may",
+      "meaning_vi": "có thể; xin phép lịch sự",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-15"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A modal verb used to ask for permission politely or talk about possibility.",
+      "example_en": "May I open the window?",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "có thể; xin phép lịch sự",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-may",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-might",
+      "word": "might",
+      "meaning_vi": "có thể (không chắc)",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-16"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A modal verb that expresses an uncertain possibility or prediction.",
+      "example_en": "It might snow tomorrow.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "có thể (không chắc)",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-might",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-could",
+      "word": "could",
+      "meaning_vi": "đã có thể; có khả năng",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-17"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A modal verb used for being able to do something in the past.",
+      "example_en": "I could swim last year.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "đã có thể; có khả năng",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-could",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-couldnt",
+      "word": "couldn't",
+      "meaning_vi": "đã không thể",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-18"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "The short form of could not, for past inability.",
+      "example_en": "I couldn't swim then.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "đã không thể",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-couldnt",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-should",
+      "word": "should",
+      "meaning_vi": "nên",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-19"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A modal verb for advice about what is a good idea.",
+      "example_en": "You should take an umbrella.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "nên",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-should",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
+    },
+    {
+      "id": "ta1-u08-shouldnt",
+      "word": "shouldn't",
+      "meaning_vi": "không nên",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation from the supplied English target.",
+      "topic_ids": [
+        "ta1-unit-08"
+      ],
+      "source_entry_ids": [
+        "user-text-unit-8-target-20"
+      ],
+      "source_pages": [],
+      "source_ref": "User-supplied text / Unit 8",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "The short form of should not, for advice against an action.",
+      "example_en": "You shouldn't play outside during a storm.",
+      "example_origin": "Authored for this app.",
+      "hint_vi": "không nên",
+      "teaching_content_origin": "Targets from supplied text; English clues, examples and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u08-shouldnt",
+      "illustration_source_id": null,
+      "target_kind": "grammar"
     }
   ],
-  "fingerprint": "e687954bcdcd8c119699"
+  "source_documents": [
+    {
+      "unit_number": 6,
+      "lesson_number": 1,
+      "filename": "Unit_6_Lets_Practise_Writing_A4.pdf",
+      "sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "page_count": 1
+    },
+    {
+      "unit_number": 7,
+      "lesson_number": 1,
+      "filename": "Unit_7_Lets_Practise_Writing_A4.pdf",
+      "sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "page_count": 1
+    }
+  ],
+  "fingerprint": "71c3ca9ab76198375100"
 }

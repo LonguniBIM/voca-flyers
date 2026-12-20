@@ -1,5 +1,5 @@
 {
-  "version": "d314e5648afd1c25",
+  "version": "ea3ddcba9c3bfea6",
   "offline_shell_files": [
     "index.html",
     "Rise_Voca_Flyers.html",
@@ -450,7 +450,7 @@
       "Mulberry Symbols": 169
     }
   },
-  "release": "picture-prompts-and-english1-units",
+  "release": "english1-units-6-7-8",
   "learning_libraries": [
     {
       "library_id": "flyers-user-word-list-17p",
@@ -458,8 +458,8 @@
     },
     {
       "library_id": "english1-global-success-units-1-4",
-      "records": 16,
-      "units": 4
+      "records": 44,
+      "units": 7
     }
   ]
 }
