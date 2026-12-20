@@ -17,7 +17,7 @@ History records picture support only after a preview actually displays. Previewi
 
 ## Tiếng Anh 1 - Chia theo Unit
 
-Use **Learning library / Bộ từ** to choose the original **Flyers** library or **Tiếng Anh 1 - Chia theo Unit**. The library contains 44 targets from the supplied Unit 1–4 images, Unit 6–7 writing worksheets and Unit 8 text:
+Use **Learning library / Bộ từ** to choose the original **Flyers** library , **Tiếng Anh 1 - Chia theo Unit** or **Tiếng Anh 5 - Chia theo Unit**. English 1 contains 24 targets from the supplied Unit 1–4 images and Unit 6–7 writing worksheets:
 
 | Unit | Topic | Words |
 |---|---|---|
@@ -27,13 +27,16 @@ Use **Learning library / Bộ từ** to choose the original **Flyers** library o
 | 4 | In the bedroom | duck, dog, door, desk |
 | 6 | Lesson 1 | pen, pencil, bell, red |
 | 7 | Lesson 1 | girl, gate, garden, goat |
-| 8 | Weather and Modal Verbs | 13 weather spellings and 7 modal forms |
 
-Units 1–4, 6 and 7 each have four targets; Unit 8 has 20 targets and a grammar reference. Unit 1 starts selected with a four-word session; choose another Unit or **All units** and adjust the word count as needed. Bill is name dictation, and can is a drinks-container noun. The vocabulary and any supplied letter, sound or communication sentences are available under **Library & source**. The Unit 6–7 PDFs provide word labels and Lesson 1 headings only, so no additional letter, phoneme or communication pattern is attributed to those sources. English clues, examples and Vietnamese meanings for the new words are authored for the app. Unit 5 is not included because no source was supplied for it.
+Units 1–4, 6 and 7 each have four targets. Unit 1 starts selected with a four-word session; choose another Unit or **All units** and adjust the word count as needed. Bill is name dictation, and can is a drinks-container noun. The vocabulary and any supplied letter, sound or communication sentences are available under **Library & source**. The Unit 6–7 PDFs provide word labels and Lesson 1 headings only, so no additional letter, phoneme or communication pattern is attributed to those sources. English clues, examples and Vietnamese meanings for the new words are authored for the app. Unit 5 is not included because no source was supplied for it.
 
-The original 954 Flyers records, identifiers and history remain unchanged. The English 1 library ID and existing Unit 1–4 word IDs stay stable as new Units are added. English 1 uses its own library and word identifiers, so identical spellings do not share mastery or review results. Topic/Unit selections and session sizes are remembered separately. **Learning history**, **Library & source**, filtered CSVs and content exports follow the selected library; **Back up all history (JSON)** includes both libraries and any unfinished session. **Resume** restores the unfinished session's library and its own picture setting. There is still one unfinished session at a time across the app.
+The original 954 Flyers records, identifiers and history remain unchanged. The English 1 library ID and existing Unit 1–4 word IDs stay stable as new Units are added. English 1 uses its own library and word identifiers, so identical spellings do not share mastery or review results. Topic/Unit selections and session sizes are remembered separately. **Learning history**, **Library & source**, filtered CSVs and content exports follow the selected library; **Back up all history (JSON)** includes all three libraries and any unfinished session. **Resume** restores the unfinished session's library and its own picture setting. There is still one unfinished session at a time across the app.
 
 The new source file is `data/english1-units.json`, embedded in the HTML and included in the offline cache. Matching existing illustrations are reused for the exact same senses. Local picture candidates require approval for their English 1 word records in **Review replacement illustrations**. Can and bell have no exact picture mapping; garden has a matching word record but no available picture. These words use the normal clue fallback. Bill uses listening dictation. Existing Flyers candidate approvals do not silently approve the new Unit records. The selected-library catalog export includes these image references and source metadata. See `docs/ENGLISH1_UNITS.md` for transcription and provenance details.
+
+## Tiếng Anh 5 - Chia theo Unit
+
+Unit 8 — Weather and Modal Verbs contains 20 targets (13 weather forms and 7 modal forms) and a grammar reference. It is now exclusively in the dedicated English 5 library. Other Grade 5 Units were not supplied. The stable word and topic IDs are retained to preserve picture-review decisions. Existing Unit 8 session snapshots remain under their original English 1 history, are filterable by Unit 8, and paused sessions can be resumed. New sessions use the English 5 library ID. The canonical data file is `data/english5-units.json`, bundled in the offline cache.
 
 ## Illustration expansion
 Open **Library & source > Review replacement illustrations**. Filter by Topic, Source, Review status, and word or Vietnamese meaning. The gallery uses 24-card pages. Select **Preview local picture**, then **Approve for lessons** or **Reject / stop using**. Image-loading failures disable approval. Review does not create sessions, attempts, or mastery.

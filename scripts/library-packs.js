@@ -3,8 +3,10 @@
 'use strict';
 function create(data){
  const primary={...data,label:'Flyers',unitBased:false};
- if(!data.english1)return [primary];
- const library=data.english1,source=data.illustrations;
+ return [primary,...[data.english1,data.english5].filter(Boolean).map(library=>unitPack(data,library))];
+}
+function unitPack(data,library){
+ const source=data.illustrations;
  const illustrations={schema_version:source.schema_version,default_online_enabled:false,provider_priority:source.provider_priority.slice(),manual_only_providers:(source.manual_only_providers||[]).slice(),byWordId:{},candidatesByWordId:{},rejectedByWordId:{},notes:'Explicit same-meaning mappings from the Flyers catalog. Existing approved artwork is reused; local candidates require a separate decision for each Unit word. Unmapped words remain without a picture.'};
  for(const word of library.words){
   const id=word.illustration_source_id;if(!id||word.mode==='name_dictation')continue;
@@ -17,7 +19,7 @@ function create(data){
  }
  const initialTopics=library.topics.slice(0,1).map(t=>t.id);
  const initialCount=Math.min(4,library.words.filter(w=>w.topic_ids.some(id=>initialTopics.includes(id))).length);
- return [primary,{library,illustrations,label:library.title,unitBased:true,initialTopics,initialCount,speaking:[]}];
+ return {library,illustrations,label:library.title,unitBased:true,initialTopics,initialCount,speaking:[]};
 }
 return {create};
 });

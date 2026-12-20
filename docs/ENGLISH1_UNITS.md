@@ -1,6 +1,6 @@
 # Tiếng Anh 1 - Chia theo Unit
 
-This separate study library contains **44 learning targets across seven supplied Units: 1–4, 6, 7 and 8**. Units 1–4 come from four user-supplied images; Units 6 and 7 come from two one-page writing worksheets supplied as PDFs. Unit 8 comes from parent-supplied text, with 13 vocabulary forms and 7 modal forms. **No Unit 5 source was supplied**, so no Unit 5 is added. The library does not replace or append words to the original 954-record Flyers catalog. It is not a claim to reproduce a complete or independently verified official Global Success syllabus.
+This separate study library contains **24 learning targets across six supplied Units: 1–4, 6 and 7**. Units 1–4 come from four user-supplied images; Units 6 and 7 come from two one-page writing worksheets supplied as PDFs. Unit 8 has moved to the separate English 5 library. **No Unit 5 source was supplied**, so no Unit 5 is added. The library does not replace or append words to the original 954-record Flyers catalog. It is not a claim to reproduce a complete or independently verified official Global Success syllabus.
 
 Canonical data: `data/english1-units.json`.
 
@@ -16,7 +16,6 @@ Library ID: `english1-global-success-units-1-4`. This established identifier is 
 | 4 | In the bedroom | Dd /d/ | duck, dog, door, desk |
 | 6 | Unit 6 – Lesson 1 | Not provided | pen, pencil, bell, red |
 | 7 | Unit 7 – Lesson 1 | Not provided | girl, gate, garden, goat |
-| 8 | Weather and Modal Verbs (authored title) | Not provided | sunshine, cloud, clouds, rain, snow, storm, thunder, lightning, heavy, light, flood, drought, snowstorm; shall, may, might, could, couldn't, should, shouldn't |
 
 The topic IDs are `ta1-unit-01` through `ta1-unit-04`, followed by `ta1-unit-06` and `ta1-unit-07`. Word IDs use the separate `ta1-uNN-` namespace. The original four topics record their letter, sound and communication sentences as transcribed from the supplied images. The two new topics use the conservative display titles **Unit 6 - Lesson 1** and **Unit 7 - Lesson 1**. Their PDF sources do not establish a contextual textbook title, letter, phoneme or communication sentence: `letter` and `phoneme` are omitted, and `communication_patterns` is an empty array. Topic Vietnamese titles are separately identified as authored translations.
 
@@ -81,6 +80,6 @@ The catalog fingerprint is the first 20 hexadecimal characters of SHA-256 over i
 
 `tests/english1-content.test.cjs` covers the supplied unit/word lists, the source-provided sounds and communication sentences, the absence of invented metadata for the PDF units, and four-word sessions through the existing learning core. It also checks name and noun semantics, provenance, the unchanged original English 1 records and IDs, and the original Flyers catalog bytes.
 
-## Unit 8 study scope
+## Historical Unit 8 sessions
 
-Parent-supplied text is the source; contextual weather clues, Vietnamese definitions, modal examples and grammar reference are authored. Cloud(s) is assessed as both singular and plural. Heavy/light are rain intensity; may is a modal, not the month or a name. Six exact same-sense weather mappings are reused from the Flyers catalog; unmapped words and abstract grammar use verbal clues, not misleading pictures. The English 1 library ID and all preceding word IDs remain unchanged. The original Flyers catalog is unchanged.
+Unit 8 now belongs to Tiếng Anh 5. Original English 1 session snapshots, history and unfinished sessions remain unchanged. See `data/english5-units.json` for the moved content.

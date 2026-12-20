@@ -17,3 +17,11 @@ test('separate learning libraries preserve the original and scope picture approv
  assert.equal(r.byWordId['ta1-u03-can'],undefined);assert.equal(r.candidatesByWordId['ta1-u03-can'],undefined);
  assert.ok(!Object.hasOwn(r.byWordId,book.id));
 });
+
+test('three library packs contain independent grade catalogs and preserve moved Unit 8 illustration IDs',()=>{
+ const L=require('../scripts/library-packs.js'),english1=JSON.parse(fs.readFileSync(path.join(root,'data/english1-units.json'),'utf8')),english5=JSON.parse(fs.readFileSync(path.join(root,'data/english5-units.json'),'utf8'));
+ const packs=L.create({...base,english1,english5});
+ assert.equal(packs.length,3);assert.deepEqual(packs.map(p=>p.library.words.length),[954,24,20]);
+ assert.equal(packs[2].label,'Tiếng Anh 5 - Chia theo Unit');assert.deepEqual(packs[2].initialTopics,['ta1-unit-08']);
+ for(const w of english5.words){assert.ok(!english1.words.some(x=>x.id===w.id));if(w.illustration_source_id){const e=packs[2].illustrations.byWordId[w.id]||packs[2].illustrations.candidatesByWordId[w.id];if(e)assert.equal(e.word_id,w.id);}}
+});

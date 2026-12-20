@@ -17,6 +17,7 @@ root = Path(__file__).resolve().parents[1]
 checks = []
 FLYERS = 'flyers-user-word-list-17p'
 ENGLISH1 = 'english1-global-success-units-1-4'
+ENGLISH5 = 'english5-units'
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -95,15 +96,15 @@ try:
               'a fresh profile starts with the original Flyers library')
         page.locator('#learningLibrary').select_option(ENGLISH1)
         check(page.locator('#topicCards input').evaluate_all('(items)=>items.map(i=>i.value)')
-              == ['ta1-unit-01', 'ta1-unit-02', 'ta1-unit-03', 'ta1-unit-04', 'ta1-unit-06', 'ta1-unit-07', 'ta1-unit-08'],
-              'English 1 has seven supplied Unit cards without inventing Unit 5')
+              == ['ta1-unit-01', 'ta1-unit-02', 'ta1-unit-03', 'ta1-unit-04', 'ta1-unit-06', 'ta1-unit-07'],
+              'English 1 has six supplied Unit cards without inventing Unit 5')
         check(page.locator('#topicCards input:checked').evaluate_all('(items)=>items.map(i=>i.value)') == ['ta1-unit-01'],
               'English 1 initially selects only Unit 1')
         check(page.locator('#sessionSize').input_value() == '4' and page.locator('#availableCount').inner_text() == '4',
               'the initial English 1 lesson is a manageable four-word Unit')
         page.locator('#allTopics').click()
-        check(page.locator('#topicCards input:checked').count() == 7 and page.locator('#availableCount').inner_text() == '44',
-              'All Units offers the forty-four supplied targets without Flyers words')
+        check(page.locator('#topicCards input:checked').count() == 6 and page.locator('#availableCount').inner_text() == '24',
+              'All Units offers the twenty-four supplied targets without Flyers words')
         page.locator('[data-view=library]').click()
         check(page.locator('#unitReference').is_visible(),
               'English 1 shows its letter sound and communication reference')
@@ -113,8 +114,8 @@ try:
         english_library = download_json(page, '#exportLibrary')
         check(english_library['library_id'] == ENGLISH1 and english_library['title'] == 'Tiếng Anh 1 - Chia theo Unit',
               'library JSON export names the selected English 1 library')
-        check('7 UNITS' in page.locator('#libraryEyebrow').inner_text(),
-              'the English 1 library heading reflects the seven available Units')
+        check('6 UNITS' in page.locator('#libraryEyebrow').inner_text(),
+              'the English 1 library heading reflects the six available Units')
         expected = {'ta1-unit-01': ['Bill', 'book', 'ball', 'bike'],
                     'ta1-unit-02': ['cake', 'car', 'cup', 'cat'],
                     'ta1-unit-03': ['apple', 'hat', 'bag', 'can'],
@@ -123,9 +124,18 @@ try:
                     'ta1-unit-07': ['girl', 'gate', 'garden', 'goat'],
                     'ta1-unit-08': ['sunshine', 'cloud', 'clouds', 'rain', 'snow', 'storm', 'thunder', 'lightning', 'heavy', 'light', 'flood', 'drought', 'snowstorm', 'shall', 'may', 'might', 'could', "couldn't", 'should', "shouldn't"]}
         check(all([w['word'] for w in english_library['words'] if unit in w['topic_ids']] == words
-                  for unit, words in expected.items()),
-              'downloaded English 1 vocabulary matches all seven supplied Unit word sets')
-        check('Grammar / Ngữ pháp' in reference and 'Should / shouldn’t' in reference, 'Unit 8 grammar reference is visible')
+                  for unit, words in expected.items() if unit != 'ta1-unit-08'),
+              'downloaded English 1 vocabulary matches six supplied Unit word sets')
+        check('Unit 8' not in reference and all(w['topic_ids'] != ['ta1-unit-08'] for w in english_library['words']), 'Unit 8 is absent from English 1 content')
+        page.locator('#learningLibrary').select_option(ENGLISH5)
+        grade5 = download_json(page, '#exportLibrary')
+        reference5 = page.locator('#unitReference').inner_text()
+        check(grade5['library_id']==ENGLISH5 and len(grade5['topics'])==1 and [w['word'] for w in grade5['words']]==expected['ta1-unit-08'], 'Grade 5 export contains exactly the moved twenty Unit 8 records')
+        check('Grammar / Ngữ pháp' in reference5 and 'Should / shouldn’t' in reference5 and 'TIẾNG ANH 5' in page.locator('#brandSubtitle').inner_text(), 'Grade 5 heading and Unit 8 grammar reference are visible')
+        page.locator('[data-view=home]').click()
+        check(page.locator('#topicCards input').count()==1 and page.locator('#availableCount').inner_text()=='20', 'Grade 5 has one selectable Unit 8 card with twenty available targets')
+        page.locator('[data-view=library]').click()
+        page.locator('#learningLibrary').select_option(ENGLISH1)
         for unit_id in ['ta1-unit-06', 'ta1-unit-07']:
             topic = next(t for t in english_library['topics'] if t['id'] == unit_id)
             unit_reference = page.locator('#unitReferenceBody article').filter(
@@ -411,6 +421,44 @@ try:
               == {('ta1-unit-06',), ('ta1-unit-07',)},
               'full backup preserves both new Unit sessions with their selected topics')
         new_units_context.close()
+        grade_context = browser.new_context(service_workers='block')
+        grade_page = grade_context.new_page()
+        grade_page.on('dialog', lambda dialog: dialog.accept())
+        grade_page.goto(url, wait_until='networkidle')
+        ready(grade_page)
+        # Simulate a pre-move saved Unit 8 session and saved Grade 1 selection.
+        legacy = grade_page.evaluate('''()=>{const d=JSON.parse(document.getElementById('appData').textContent);
+          const old={...d.english1,topics:[...d.english1.topics,...d.english5.topics],words:[...d.english1.words,...d.english5.words]};
+          const s=FlyersCore.createSession(old,['ta1-unit-08'],1,{id:'legacy-grade1-unit8'});FlyersCore.present(s);
+          const q=s.questions[0]; RiseG5Core.placeTile(q,q.tiles[0].id);
+          return FlyersCore.backup([s],s.id,{});}''')
+        import_backup(grade_page,legacy)
+        grade_page.wait_for_function("document.getElementById('toast').textContent.includes('Imported 1 session')")
+        grade_page.evaluate('''async()=>{const store=await new FlyersStore().open();await store.setMeta('preferences',{libraryId:'english1-global-success-units-1-4',topics:['ta1-unit-08'],count:20,autolisten:false});store.db.close();}''')
+        grade_page.reload(wait_until='networkidle')
+        ready(grade_page)
+        check(grade_page.locator('#learningLibrary').input_value()==ENGLISH5 and grade_page.locator('#availableCount').inner_text()=='20', 'old Unit 8 selection reopens in Grade 5 without changing historical records')
+        grade_page.locator('#resume').click()
+        grade_page.locator('#game').wait_for(state='visible')
+        check(grade_page.locator('#learningLibrary').input_value()==ENGLISH1 and grade_page.locator('#slots .filled').count()==1, 'legacy paused Unit 8 restores original library and placed letter')
+        grade_page.locator('#skip').click()
+        grade_page.locator('#next').click()
+        grade_page.locator('#detail').wait_for(state='visible')
+        check(download_json(grade_page,'#exportSessionJson')['libraryId']==ENGLISH1, 'legacy session keeps its original report identity')
+        grade_page.locator('#detailBack').click()
+        grade_page.locator('#historyTopic').select_option('ta1-unit-08')
+        check(grade_page.locator('#historyTable tbody tr').count()==1, 'legacy Unit 8 remains filterable in English 1 history')
+        grade_page.locator('[data-view=home]').click()
+        grade_page.locator('#learningLibrary').select_option(ENGLISH5)
+        grade_page.locator('#sessionSize').fill('20')
+        grade_page.locator('#start').click()
+        grade_page.locator('#game').wait_for(state='visible')
+        grade_page.locator('#pause').click()
+        grade_page.locator('[data-view=history]').click()
+        backup=download_json(grade_page,'#exportHistory')
+        check({s['libraryId'] for s in backup['sessions']}=={ENGLISH1,ENGLISH5}
+              and next(s for s in backup['sessions'] if s['libraryId']==ENGLISH5)['requestedCount']==20,'new Grade 5 session is scoped separately and all history is preserved')
+        grade_context.close()
         browser.close()
 finally:
     server.shutdown()
