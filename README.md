@@ -96,3 +96,7 @@ Image mappings are explicit in `scripts/image-expansion-map.tsv`. `scripts/expan
 Preserve SVG bytes and hashes. `.gitattributes` normalizes source text to LF while preserving SVG, PNG, CSV, and license payloads. Keep unreviewed or unsuitable candidates out of lessons.
 
 See `THIRD_PARTY.md` and the image manifest for credits. Do not publish learner backups, private review exports, credentials, or the original source PDF. The image licenses do not establish redistribution rights for the supplied word list.
+
+### Safe app updates (Safari / installed PWA)
+
+Open **Library & source → App updates** and tap **Check for Updates**. When all new app files are downloaded, **Update Now** becomes available. Pause any lesson first. The app saves the current session and preferences to the existing IndexedDB, refuses activation if storage is not durable or another app tab is open, and reloads only after the new worker takes control. It does not clear your learning history, downloaded picture cache or review settings. If a check or save fails, retain the current page and export a JSON history backup. The first upgrade from an older app without these buttons still requires closing all its Safari tabs/app windows and reopening online.

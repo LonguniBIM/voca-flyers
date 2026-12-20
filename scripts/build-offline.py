@@ -11,7 +11,7 @@ for name in sorted(files):
  f=root/name;assert f.is_file() and f.resolve().is_relative_to(root.resolve()),name
  h.update(name.encode()+b'\0'+f.read_bytes()+b'\0')
 version=h.hexdigest()[:16]
-sw='''/* Generated offline shell. No forced activation or database deletion. */
+sw='''/* Generated offline shell. Activation only on explicit user request or natural lifecycle. No database deletion. */
 const VERSION=__VERSION__, PATH=new URL(self.registration.scope).pathname;
 const PREFIX='rise-voca-flyers-shell:'+PATH+':', CACHE=PREFIX+VERSION;
 const FILES=__FILES__.map(p=>new URL(p,self.registration.scope).href);
@@ -20,7 +20,23 @@ self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const k 
 self.addEventListener('fetch',event=>{const u=new URL(event.request.url);if(event.request.method!=='GET'||u.origin!==self.location.origin)return;
 if(FILES.includes(u.href))event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(u.href)||fetch(event.request);})());
 else if(event.request.mode==='navigate'&&u.pathname.startsWith(PATH))event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(new URL('./index.html',self.registration.scope).href)||fetch(event.request);})());});
-self.addEventListener('message',event=>{if(event.data?.type!=='CHECK_OFFLINE'||!event.ports[0])return;event.waitUntil((async()=>{const c=await caches.open(CACHE);let ready=true;for(const u of FILES)if(!await c.match(u)){ready=false;break;}event.ports[0].postMessage({type:'OFFLINE_STATUS',ready,version:VERSION});})());});
+async function completeShell(){const c=await caches.open(CACHE);for(const u of FILES)if(!await c.match(u))return false;return true;}
+self.addEventListener('message',event=>{
+ const port=event.ports[0];if(!port)return;
+ if(event.data?.type==='CHECK_OFFLINE'){event.waitUntil((async()=>{port.postMessage({type:'OFFLINE_STATUS',ready:await completeShell(),version:VERSION});})());return;}
+ if(event.data?.type!=='ACTIVATE_SAVED_UPDATE')return;
+ event.waitUntil((async()=>{
+  try{
+   const sender=event.source,scope=self.registration.scope;
+   const windows=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(scope));
+   if(!sender||!windows.some(c=>c.id===sender.id)||windows.some(c=>c.id!==sender.id)){
+    port.postMessage({type:'UPDATE_BLOCKED',reason:'Close other Voca Flyers tabs and app windows, then retry here.'});return;
+   }
+   if(!await completeShell()){port.postMessage({type:'UPDATE_BLOCKED',reason:'Update files are incomplete. Check your connection and try again.'});return;}
+   await self.skipWaiting();port.postMessage({type:'UPDATE_ACCEPTED',version:VERSION});
+  }catch(e){port.postMessage({type:'UPDATE_BLOCKED',reason:'Could not activate safely: '+e.message});}
+ })());
+});
 '''.replace('__VERSION__',json.dumps(version)).replace('__FILES__',json.dumps(files))
 if a.check:assert info['version']==version and (root/'sw.js').read_text()==sw,'Offline build is stale'
 else:
