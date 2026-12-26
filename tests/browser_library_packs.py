@@ -96,36 +96,44 @@ try:
               'a fresh profile starts with the original Flyers library')
         page.locator('#learningLibrary').select_option(ENGLISH1)
         check(page.locator('#topicCards input').evaluate_all('(items)=>items.map(i=>i.value)')
-              == ['ta1-unit-01', 'ta1-unit-02', 'ta1-unit-03', 'ta1-unit-04', 'ta1-unit-06', 'ta1-unit-07'],
-              'English 1 has six supplied Unit cards without inventing Unit 5')
+              == ['ta1-unit-01', 'ta1-unit-02', 'ta1-unit-03', 'ta1-unit-04', 'ta1-unit-05', 'ta1-unit-06', 'ta1-unit-07'],
+              'English 1 has seven supplied Unit cards including Unit 5')
         check(page.locator('#topicCards input:checked').evaluate_all('(items)=>items.map(i=>i.value)') == ['ta1-unit-01'],
               'English 1 initially selects only Unit 1')
         check(page.locator('#sessionSize').input_value() == '4' and page.locator('#availableCount').inner_text() == '4',
               'the initial English 1 lesson is a manageable four-word Unit')
         page.locator('#allTopics').click()
-        check(page.locator('#topicCards input:checked').count() == 6 and page.locator('#availableCount').inner_text() == '24',
-              'All Units offers the twenty-four supplied targets without Flyers words')
+        check(page.locator('#topicCards input:checked').count() == 7 and page.locator('#availableCount').inner_text() == '28',
+              'All Units offers the twenty-eight supplied targets without Flyers words')
         page.locator('[data-view=library]').click()
         check(page.locator('#unitReference').is_visible(),
               'English 1 shows its letter sound and communication reference')
         reference = page.locator('#unitReference').inner_text()
         check(all(text in reference for text in ['Bb', '/b/', 'Cc', '/k/', 'Aa', '/æ/', 'Dd', '/d/', "Hi, I'm Bill.", 'This is my can.']),
               'the reference preserves the four supplied letters sounds and sentence patterns')
+        check(page.locator('#unitReference .speaking-practice details').count() == 21,
+              'all 21 speaking sections are rendered separately from spelling practice')
+        speaking5 = page.locator('#unitReference article').filter(has=page.get_by_role('heading', name='Unit 5 - Food and drinks', exact=True))
+        speaking5.get_by_text('Part II: Ask and answer', exact=True).click()
+        check(speaking5.get_by_text('What do you like?', exact=False).first.is_visible()
+              and speaking5.locator('details[open]').get_by_role('button', name='Listen: I like fish.', exact=True).is_visible(),
+              'Unit 5 Speaking shows question and listenable answers')
         english_library = download_json(page, '#exportLibrary')
         check(english_library['library_id'] == ENGLISH1 and english_library['title'] == 'Tiếng Anh 1 - Chia theo Unit',
               'library JSON export names the selected English 1 library')
-        check('6 UNITS' in page.locator('#libraryEyebrow').inner_text(),
-              'the English 1 library heading reflects the six available Units')
+        check('7 UNITS' in page.locator('#libraryEyebrow').inner_text(),
+              'the English 1 library heading reflects the seven available Units')
         expected = {'ta1-unit-01': ['Bill', 'book', 'ball', 'bike'],
                     'ta1-unit-02': ['cake', 'car', 'cup', 'cat'],
                     'ta1-unit-03': ['apple', 'hat', 'bag', 'can'],
                     'ta1-unit-04': ['duck', 'dog', 'door', 'desk'],
+                    'ta1-unit-05': ['fish', 'milk', 'chips', 'chicken'],
                     'ta1-unit-06': ['pen', 'pencil', 'bell', 'red'],
                     'ta1-unit-07': ['girl', 'gate', 'garden', 'goat'],
                     'ta1-unit-08': ['sunshine', 'cloud', 'clouds', 'rain', 'snow', 'storm', 'thunder', 'lightning', 'heavy', 'light', 'flood', 'drought', 'snowstorm', 'shall', 'may', 'might', 'could', "couldn't", 'should', "shouldn't"]}
         check(all([w['word'] for w in english_library['words'] if unit in w['topic_ids']] == words
                   for unit, words in expected.items() if unit != 'ta1-unit-08'),
-              'downloaded English 1 vocabulary matches six supplied Unit word sets')
+              'downloaded English 1 vocabulary matches seven supplied Unit word sets')
         check('Unit 8' not in reference and all(w['topic_ids'] != ['ta1-unit-08'] for w in english_library['words']), 'Unit 8 is absent from English 1 content')
         page.locator('#learningLibrary').select_option(ENGLISH5)
         grade5 = download_json(page, '#exportLibrary')
@@ -136,7 +144,7 @@ try:
         check(page.locator('#topicCards input').count()==1 and page.locator('#availableCount').inner_text()=='20', 'Grade 5 has one selectable Unit 8 card with twenty available targets')
         page.locator('[data-view=library]').click()
         page.locator('#learningLibrary').select_option(ENGLISH1)
-        for unit_id in ['ta1-unit-06', 'ta1-unit-07']:
+        for unit_id in ['ta1-unit-05', 'ta1-unit-06', 'ta1-unit-07']:
             topic = next(t for t in english_library['topics'] if t['id'] == unit_id)
             unit_reference = page.locator('#unitReferenceBody article').filter(
                 has=page.get_by_role('heading', name=topic['title'], exact=True)).inner_text()
@@ -144,9 +152,9 @@ try:
                       for word in expected[unit_id]),
                   f'{unit_id} reference shows all four supplied vocabulary words')
             check('undefined' not in unit_reference and 'null' not in unit_reference
-                  and all(topic.get(field) or label not in unit_reference
+                  and all((label + ' ' + topic[field] in unit_reference) if topic.get(field) else label not in unit_reference
                           for field, label in [('letter', 'Chữ cái:'), ('phoneme', 'Âm:')]),
-                  f'{unit_id} reference omits missing letter and sound fields cleanly')
+                  f'{unit_id} reference shows supplied letters and omits missing sound cleanly')
         check(next(w for w in english_library['words'] if w['word'] == 'Bill')['mode'] == 'name_dictation'
               and 'lon' in next(w for w in english_library['words'] if w['word'] == 'can')['meaning_vi'],
               'Bill is a name and can means a container in the exported library')
@@ -376,7 +384,7 @@ try:
         ready(new_units_page)
         new_units_page.locator('#learningLibrary').select_option(ENGLISH1)
         new_units_page.locator('#autolisten').uncheck()
-        for unit_id, word_prefix in [('ta1-unit-06', 'ta1-u06-'), ('ta1-unit-07', 'ta1-u07-')]:
+        for unit_id, word_prefix in [('ta1-unit-05', 'ta1-u05-'), ('ta1-unit-06', 'ta1-u06-'), ('ta1-unit-07', 'ta1-u07-')]:
             new_units_page.locator('[data-view=home]').click()
             new_units_page.locator('#clearTopics').click()
             new_units_page.locator(f'#topicCards input[value="{unit_id}"]').check()
@@ -413,12 +421,12 @@ try:
                           for row in unit_report['rows']),
                   f'{unit_id} report preserves its separate word and topic identities')
         new_units_page.locator('#detailBack').click()
-        check(new_units_page.locator('#historyTable tbody tr').count() == 2,
-              'both new Unit lessons appear in the existing English 1 history')
+        check(new_units_page.locator('#historyTable tbody tr').count() == 3,
+              'three Unit lessons appear in the existing English 1 history')
         new_unit_backup = download_json(new_units_page, '#exportHistory')
-        check(len(new_unit_backup['sessions']) == 2
+        check(len(new_unit_backup['sessions']) == 3
               and {tuple(s['selectedTopicIds']) for s in new_unit_backup['sessions']}
-              == {('ta1-unit-06',), ('ta1-unit-07',)},
+              == {('ta1-unit-05',), ('ta1-unit-06',), ('ta1-unit-07',)},
               'full backup preserves both new Unit sessions with their selected topics')
         new_units_context.close()
         grade_context = browser.new_context(service_workers='block')

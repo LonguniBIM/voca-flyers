@@ -17,7 +17,7 @@ History records picture support only after a preview actually displays. Previewi
 
 ## Tiếng Anh 1 - Chia theo Unit
 
-Use **Learning library / Bộ từ** to choose the original **Flyers** library , **Tiếng Anh 1 - Chia theo Unit** or **Tiếng Anh 5 - Chia theo Unit**. English 1 contains 24 targets from the supplied Unit 1–4 images and Unit 6–7 writing worksheets:
+Use **Learning library / Bộ từ** to choose the original **Flyers** library , **Tiếng Anh 1 - Chia theo Unit** or **Tiếng Anh 5 - Chia theo Unit**. English 1 contains 28 targets from the supplied images, writing worksheets and semester-I Speaking review:
 
 | Unit | Topic | Words |
 |---|---|---|
@@ -25,12 +25,13 @@ Use **Learning library / Bộ từ** to choose the original **Flyers** library ,
 | 2 | In the dining room | cake, car, cup, cat |
 | 3 | At the street market | apple, hat, bag, can |
 | 4 | In the bedroom | duck, dog, door, desk |
+| 5 | Food and drinks (descriptive study title) | fish, milk, chips, chicken |
 | 6 | Lesson 1 | pen, pencil, bell, red |
 | 7 | Lesson 1 | girl, gate, garden, goat |
 
-Units 1–4, 6 and 7 each have four targets. Unit 1 starts selected with a four-word session; choose another Unit or **All units** and adjust the word count as needed. Bill is name dictation, and can is a drinks-container noun. The vocabulary and any supplied letter, sound or communication sentences are available under **Library & source**. The Unit 6–7 PDFs provide word labels and Lesson 1 headings only, so no additional letter, phoneme or communication pattern is attributed to those sources. English clues, examples and Vietnamese meanings for the new words are authored for the app. Unit 5 is not included because no source was supplied for it.
+Units 1–7 each have four targets. Unit 1 starts selected with a four-word session; choose any Unit or **All units**. Under **Library & source**, every English 1 Unit includes its letter and three Speaking sections (Look and say, Ask and answer, Talk about yourself) with parent prompts, model answers and Listen buttons for fixed English lines. Pictures use existing approved local mappings; for unavailable pictures, use real objects as in the PDF. Speaking does not create spelling questions, attempts or mastery records. The review supplies I/i, E/e and G/g but not phoneme notation for Units 5–7. Bill remains name dictation; can remains a drinks-container noun.
 
-The original 954 Flyers records, identifiers and history remain unchanged. The English 1 library ID and existing Unit 1–4 word IDs stay stable as new Units are added. English 1 uses its own library and word identifiers, so identical spellings do not share mastery or review results. Topic/Unit selections and session sizes are remembered separately. **Learning history**, **Library & source**, filtered CSVs and content exports follow the selected library; **Back up all history (JSON)** includes all three libraries and any unfinished session. **Resume** restores the unfinished session's library and its own picture setting. There is still one unfinished session at a time across the app.
+The original 954 Flyers records, identifiers and history remain unchanged. The English 1 library ID and all existing English 1 word IDs stay stable as new Units are added. English 1 uses its own library and word identifiers, so identical spellings do not share mastery or review results. Topic/Unit selections and session sizes are remembered separately. **Learning history**, **Library & source**, filtered CSVs and content exports follow the selected library; **Back up all history (JSON)** includes all three libraries and any unfinished session. **Resume** restores the unfinished session's library and its own picture setting. There is still one unfinished session at a time across the app.
 
 The new source file is `data/english1-units.json`, embedded in the HTML and included in the offline cache. Matching existing illustrations are reused for the exact same senses. Local picture candidates require approval for their English 1 word records in **Review replacement illustrations**. Can and bell have no exact picture mapping; garden has a matching word record but no available picture. These words use the normal clue fallback. Bill uses listening dictation. Existing Flyers candidate approvals do not silently approve the new Unit records. The selected-library catalog export includes these image references and source metadata. See `docs/ENGLISH1_UNITS.md` for transcription and provenance details.
 

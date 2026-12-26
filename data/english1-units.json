@@ -4,7 +4,7 @@
   "title": "Tiếng Anh 1 - Chia theo Unit",
   "language": "en-GB",
   "ui_language": "en-with-Vietnamese-meanings",
-  "source_notice": "Unit 1–4 titles, vocabulary, letters, sounds and communication patterns were transcribed from four user-supplied images labelled Tiếng Anh 1 / Global Success. Unit 6 and Unit 7 vocabulary and Lesson 1 labels were transcribed from two user-supplied writing worksheets in PDF format; these PDFs do not provide contextual unit titles, letter/sound labels or example sentences. No Unit 5 source was supplied. This is a separate study set from the supplied sources, not a verified complete official syllabus. Vietnamese vocabulary meanings and English clues were authored for this app; example provenance is recorded per word. Original source artwork is not bundled. Unit 8 now belongs to Tiếng Anh 5. Previously saved Unit 8 sessions remain in this library’s learning history.",
+  "source_notice": "Units 1–4 vocabulary, titles, letters, sounds and communication patterns come from four supplied images. Units 6–7 vocabulary and Lesson 1 labels come from supplied writing worksheets. The supplied six-page Semester I Speaking review adds Unit 5 vocabulary, letters I/i, E/e, G/g and Parts I–III for Units 1–7. Vietnamese meanings and English clues are authored; source provenance is recorded. Original source artwork is not bundled. Unit 8 belongs to Tiếng Anh 5; historical Unit 8 sessions remain in English 1. This is a study set, not a verified official syllabus.",
   "source_kind": "user_supplied_images_and_pdfs",
   "source_images": [
     {
@@ -49,7 +49,61 @@
         "Bye, Bill."
       ],
       "source_ref": "User-supplied image / Unit 1",
-      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd"
+      "source_image_sha256": "1eef790d514e820abd2ee765d175905648bc645e522e654ed6ff20d1570528bd",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 1,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "A book.",
+                "A ball.",
+                "A bike."
+              ]
+            },
+            {
+              "prompt": "Luyện chào hỏi.",
+              "answers": [
+                "Hi, I'm Bill.",
+                "Bye, Bill."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 3,
+          "rows": [
+            {
+              "prompt": "Hi, I'm Bill.",
+              "answers": [
+                "Hi, I'm [Tên của con].",
+                "Bye, Bill."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 5,
+          "rows": [
+            {
+              "prompt": "Hello! I'm [Tên ba/mẹ]. What's your name?",
+              "answers": [
+                "Hi, I'm [Tên của con].",
+                "Bye, teacher!",
+                "Bye!"
+              ],
+              "situation_vi": "Ba mẹ đóng vai thầy cô hoặc bạn mới gặp con lần đầu, khi bắt đầu hoặc kết thúc buổi ôn bài."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ta1-unit-02",
@@ -72,7 +126,67 @@
         "I have a cat."
       ],
       "source_ref": "User-supplied image / Unit 2",
-      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c"
+      "source_image_sha256": "0965ddc4dc9398e991181421a4a3557fb7cb9c82d6ab322a3371a823443a4a9c",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 1,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "A car.",
+                "A cat.",
+                "A cake.",
+                "A cup."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "I have a car.",
+                "I have a cat.",
+                "I have a cake.",
+                "I have a cup."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 3,
+          "rows": [
+            {
+              "prompt": "What do you have?",
+              "answers": [
+                "I have a car.",
+                "I have a cat.",
+                "I have a cake.",
+                "I have a cup."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 5,
+          "rows": [
+            {
+              "prompt": "What do you have?",
+              "answers": [
+                "I have a car.",
+                "I have a cat.",
+                "I have a cake.",
+                "I have a cup."
+              ],
+              "situation_vi": "Con cầm xe đồ chơi, bánh, cốc nước hoặc chỉ vào mèo của mình."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ta1-unit-03",
@@ -95,7 +209,74 @@
         "This is my can."
       ],
       "source_ref": "User-supplied image / Unit 3",
-      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9"
+      "source_image_sha256": "9592e02383432741ffba820be6028ffc260b9a05c684483bfd9ddb4d400cc1e9",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 1,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "An apple.",
+                "A bag.",
+                "A hat.",
+                "A can."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "This is my apple.",
+                "This is my bag.",
+                "This is my hat.",
+                "This is my can."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 3,
+          "rows": [
+            {
+              "prompt": "What's this?",
+              "answers": [
+                "This is my apple.",
+                "This is my bag.",
+                "This is my hat.",
+                "This is my can."
+              ]
+            },
+            {
+              "prompt": "Is it an apple?",
+              "answers": [
+                "Yes, it is."
+              ],
+              "situation_vi": "Chỉ vào quả táo."
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 5,
+          "rows": [
+            {
+              "prompt": "Show me your bag / hat. What's this?",
+              "answers": [
+                "This is my apple.",
+                "This is my bag.",
+                "This is my hat.",
+                "This is my can."
+              ],
+              "situation_vi": "Con đeo cặp, đội mũ hoặc cầm quả táo, lon nước của mình."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ta1-unit-04",
@@ -118,7 +299,158 @@
         "This is a desk."
       ],
       "source_ref": "User-supplied image / Unit 4",
-      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9"
+      "source_image_sha256": "38516bab19d64bb7843515d929a4feb3984b40fc506266e9e6bb9156f73693f9",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 1,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "A duck.",
+                "A desk.",
+                "A dog.",
+                "A door."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "This is a duck.",
+                "This is a desk.",
+                "This is a dog.",
+                "This is a door."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 3,
+          "rows": [
+            {
+              "prompt": "What's this?",
+              "answers": [
+                "This is a duck.",
+                "This is a desk.",
+                "This is a dog.",
+                "This is a door."
+              ]
+            },
+            {
+              "prompt": "Is it a dog?",
+              "answers": [
+                "No, this is a duck."
+              ],
+              "situation_vi": "Chỉ vào con vịt."
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 5,
+          "rows": [
+            {
+              "prompt": "Point to your desk / the door. What's this?",
+              "answers": [
+                "This is a duck.",
+                "This is a desk.",
+                "This is a dog.",
+                "This is a door."
+              ],
+              "situation_vi": "Ba mẹ bảo con chỉ vào bàn học, cửa phòng, thú cưng hoặc đồ chơi quanh phòng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ta1-unit-05",
+      "title": "Unit 5 - Food and drinks",
+      "title_source": "Unit 5 (I / i)",
+      "title_vi": "Đồ ăn và thức uống",
+      "title_vi_origin": "Authored descriptive title and Vietnamese translation; the Speaking PDF provides only Unit 5 and its letter.",
+      "kind": "vocabulary",
+      "pages": [
+        2
+      ],
+      "source_entry_count": 4,
+      "target_count": 4,
+      "distinct_answers": 4,
+      "unit_number": 5,
+      "letter": "Ii",
+      "communication_patterns": [
+        "I like fish.",
+        "I like milk.",
+        "I like chips.",
+        "I like chicken."
+      ],
+      "source_ref": "User-supplied Speaking PDF / Unit 5 / page 2",
+      "source_document_sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 2,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "Fish.",
+                "Milk.",
+                "Chips.",
+                "Chicken."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "I like fish.",
+                "I like milk.",
+                "I like chips.",
+                "I like chicken."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 3,
+          "rows": [
+            {
+              "prompt": "What do you like?",
+              "answers": [
+                "I like fish.",
+                "I like milk.",
+                "I like chips.",
+                "I like chicken."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 5,
+          "rows": [
+            {
+              "prompt": "What do you like?",
+              "answers": [
+                "I like fish.",
+                "I like milk.",
+                "I like chips.",
+                "I like chicken."
+              ],
+              "situation_vi": "Khi cả nhà ăn cơm, ăn vặt hoặc uống sữa, hỏi con về món ăn/thức uống con thích."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ta1-unit-06",
@@ -135,9 +467,74 @@
       "distinct_answers": 4,
       "unit_number": 6,
       "lesson_number": 1,
-      "communication_patterns": [],
+      "communication_patterns": [
+        "It's a red pen.",
+        "It's a red pencil.",
+        "It's a red bell."
+      ],
       "source_ref": "User-supplied PDF / Unit 6 / page 1",
-      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262"
+      "source_document_sha256": "5afa3c0a39d8aa45fa0d7aba9e8b68c0820e55b70805356a91dbdb71a07fa262",
+      "letter": "Ee",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 2,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "Red.",
+                "A pen.",
+                "A pencil.",
+                "A bell."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "It's a red pen.",
+                "It's a red pencil.",
+                "It's a red bell."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 4,
+          "rows": [
+            {
+              "prompt": "What's this?",
+              "answers": [
+                "It's a red pen.",
+                "It's a red pencil.",
+                "It's a red bell."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 6,
+          "rows": [
+            {
+              "prompt": "Show me something red. What is it?",
+              "answers": [
+                "It's a red bag.",
+                "It's a red book.",
+                "It's a red apple.",
+                "It's a red bell.",
+                "It's a red pen.",
+                "It's a red pencil."
+              ],
+              "situation_vi": "Con tìm đồ vật màu đỏ quanh nhà và đưa lên."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ta1-unit-07",
@@ -154,9 +551,76 @@
       "distinct_answers": 4,
       "unit_number": 7,
       "lesson_number": 1,
-      "communication_patterns": [],
+      "communication_patterns": [
+        "There's a garden.",
+        "There's a gate.",
+        "There's a goat.",
+        "There's a girl."
+      ],
       "source_ref": "User-supplied PDF / Unit 7 / page 1",
-      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d"
+      "source_document_sha256": "a7583851da7a7b50770362de5bdeb14672c1b703dd22b6780e49860606e81b2d",
+      "letter": "Gg",
+      "speaking": [
+        {
+          "part": 1,
+          "heading": "Look and say",
+          "source_page": 2,
+          "rows": [
+            {
+              "prompt": "Nhìn tranh và gọi tên.",
+              "answers": [
+                "A garden.",
+                "A gate.",
+                "A goat.",
+                "A girl."
+              ]
+            },
+            {
+              "prompt": "Luyện ghép câu.",
+              "answers": [
+                "There's a garden.",
+                "There's a gate.",
+                "There's a goat.",
+                "There's a girl."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "heading": "Ask and answer",
+          "source_page": 4,
+          "rows": [
+            {
+              "prompt": "What is there (in the picture)?",
+              "answers": [
+                "There's a garden.",
+                "There's a gate.",
+                "There's a goat.",
+                "There's a girl."
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "heading": "Talk about yourself",
+          "source_page": 6,
+          "rows": [
+            {
+              "prompt": "Look at your garden. What can you see?",
+              "answers": [
+                "There's a dog.",
+                "There's a cat.",
+                "There's a duck.",
+                "There's a goat.",
+                "There's a gate."
+              ],
+              "situation_vi": "Ba mẹ cùng con nhìn ra sân vườn hoặc tranh khu vườn và kể tên con vật, sự vật nhìn thấy."
+            }
+          ]
+        }
+      ]
     }
   ],
   "words": [
@@ -563,6 +1027,114 @@
       "illustration_source_id": "p03-t1-r06-c2-w1"
     },
     {
+      "id": "ta1-u05-fish",
+      "word": "fish",
+      "meaning_vi": "cá (món ăn)",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied Speaking PDF does not print vocabulary definitions.",
+      "topic_ids": [
+        "ta1-unit-05"
+      ],
+      "source_entry_ids": [
+        "user-speaking-unit-5-page-2-word-1"
+      ],
+      "source_pages": [
+        2
+      ],
+      "source_ref": "User-supplied Speaking PDF / Unit 5 / page 2",
+      "source_document_sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "This food comes from an animal that lives in water.",
+      "example_en": "I like fish.",
+      "example_origin": "Transcribed by expanding the supplied Speaking PDF sentence pattern.",
+      "hint_vi": "cá (món ăn)",
+      "teaching_content_origin": "Vocabulary labels and sentence pattern come from the supplied Speaking PDF; English clues and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u05-fish",
+      "illustration_source_id": "p07-t1-r04-c3-w1"
+    },
+    {
+      "id": "ta1-u05-milk",
+      "word": "milk",
+      "meaning_vi": "sữa",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied Speaking PDF does not print vocabulary definitions.",
+      "topic_ids": [
+        "ta1-unit-05"
+      ],
+      "source_entry_ids": [
+        "user-speaking-unit-5-page-2-word-2"
+      ],
+      "source_pages": [
+        2
+      ],
+      "source_ref": "User-supplied Speaking PDF / Unit 5 / page 2",
+      "source_document_sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "A white drink that comes from cows.",
+      "example_en": "I like milk.",
+      "example_origin": "Transcribed by expanding the supplied Speaking PDF sentence pattern.",
+      "hint_vi": "sữa",
+      "teaching_content_origin": "Vocabulary labels and sentence pattern come from the supplied Speaking PDF; English clues and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u05-milk",
+      "illustration_source_id": "p07-t1-r09-c1-w1"
+    },
+    {
+      "id": "ta1-u05-chips",
+      "word": "chips",
+      "meaning_vi": "khoai tây chiên",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied Speaking PDF does not print vocabulary definitions.",
+      "topic_ids": [
+        "ta1-unit-05"
+      ],
+      "source_entry_ids": [
+        "user-speaking-unit-5-page-2-word-3"
+      ],
+      "source_pages": [
+        2
+      ],
+      "source_ref": "User-supplied Speaking PDF / Unit 5 / page 2",
+      "source_document_sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Long thin pieces of fried potato.",
+      "example_en": "I like chips.",
+      "example_origin": "Transcribed by expanding the supplied Speaking PDF sentence pattern.",
+      "hint_vi": "khoai tây chiên",
+      "teaching_content_origin": "Vocabulary labels and sentence pattern come from the supplied Speaking PDF; English clues and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u05-chips",
+      "illustration_source_id": null
+    },
+    {
+      "id": "ta1-u05-chicken",
+      "word": "chicken",
+      "meaning_vi": "thịt gà",
+      "meaning_vi_source": null,
+      "meaning_origin": "Authored Vietnamese translation; the supplied Speaking PDF does not print vocabulary definitions.",
+      "topic_ids": [
+        "ta1-unit-05"
+      ],
+      "source_entry_ids": [
+        "user-speaking-unit-5-page-2-word-4"
+      ],
+      "source_pages": [
+        2
+      ],
+      "source_ref": "User-supplied Speaking PDF / Unit 5 / page 2",
+      "source_document_sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+      "normalization": "literal",
+      "mode": "description",
+      "description_en": "Meat from a farm bird.",
+      "example_en": "I like chicken.",
+      "example_origin": "Transcribed by expanding the supplied Speaking PDF sentence pattern.",
+      "hint_vi": "thịt gà",
+      "teaching_content_origin": "Vocabulary labels and sentence pattern come from the supplied Speaking PDF; English clues and Vietnamese meanings are authored for this app.",
+      "illustration_key": "ta1-u05-chicken",
+      "illustration_source_id": "p07-t1-r02-c1-w1"
+    },
+    {
       "id": "ta1-u06-pen",
       "word": "pen",
       "meaning_vi": "bút mực",
@@ -796,5 +1368,19 @@
     }
   ],
   "grade_label": "TIẾNG ANH 1",
-  "fingerprint": "52948b295a09db92b213"
+  "speaking_source": {
+    "filename": "Tài liệu ôn tập Speaking lớp 1 dành cho PH hướng dẫn con tại nhà.pdf",
+    "sha256": "3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085",
+    "page_count": 6,
+    "unit_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "fingerprint": "0ea74ea8191931ef3f74"
 }

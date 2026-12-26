@@ -1,10 +1,10 @@
 # Tiếng Anh 1 - Chia theo Unit
 
-This separate study library contains **24 learning targets across six supplied Units: 1–4, 6 and 7**. Units 1–4 come from four user-supplied images; Units 6 and 7 come from two one-page writing worksheets supplied as PDFs. Unit 8 has moved to the separate English 5 library. **No Unit 5 source was supplied**, so no Unit 5 is added. The library does not replace or append words to the original 954-record Flyers catalog. It is not a claim to reproduce a complete or independently verified official Global Success syllabus.
+This separate study library contains **28 learning targets across seven supplied Units: 1–7**. Units 1–4 come from four user-supplied images; Units 6 and 7 come from two one-page writing worksheets supplied as PDFs. Unit 8 has moved to the separate English 5 library. The six-page Semester I Speaking review adds Unit 5 and Speaking sections to all seven Units. The library does not replace or append words to the original 954-record Flyers catalog. It is not a claim to reproduce a complete or independently verified official Global Success syllabus.
 
 Canonical data: `data/english1-units.json`.
 
-Library ID: `english1-global-success-units-1-4`. This established identifier is deliberately retained when adding Units 6 and 7, so existing English 1 sessions remain in the same history collection. The ID is a stable storage key, not the current unit range. The original four topic records, 16 word records and their IDs are unchanged; the expanded catalog receives a new content fingerprint. Existing saved session snapshots retain their original content and fingerprint.
+Library ID: `english1-global-success-units-1-4`. This established identifier is deliberately retained when adding Units 5–7, so existing English 1 sessions remain in the same history collection. The ID is a stable storage key, not the current unit range. All 24 existing word records and their IDs are unchanged; topic IDs are unchanged; the expanded catalog receives a new content fingerprint. Existing saved session snapshots retain their original content and fingerprint.
 
 ## Supplied content
 
@@ -14,10 +14,11 @@ Library ID: `english1-global-success-units-1-4`. This established identifier is 
 | 2 | In the dining room | Cc /k/ | cake, car, cup, cat |
 | 3 | At the street market | Aa /æ/ | apple, hat, bag, can |
 | 4 | In the bedroom | Dd /d/ | duck, dog, door, desk |
-| 6 | Unit 6 – Lesson 1 | Not provided | pen, pencil, bell, red |
-| 7 | Unit 7 – Lesson 1 | Not provided | girl, gate, garden, goat |
+| 5 | Unit 5 (Food and drinks, authored descriptive title) | Ii (no phoneme printed) | fish, milk, chips, chicken |
+| 6 | Unit 6 – Lesson 1 | Ee (no phoneme printed) | pen, pencil, bell, red |
+| 7 | Unit 7 – Lesson 1 | Gg (no phoneme printed) | girl, gate, garden, goat |
 
-The topic IDs are `ta1-unit-01` through `ta1-unit-04`, followed by `ta1-unit-06` and `ta1-unit-07`. Word IDs use the separate `ta1-uNN-` namespace. The original four topics record their letter, sound and communication sentences as transcribed from the supplied images. The two new topics use the conservative display titles **Unit 6 - Lesson 1** and **Unit 7 - Lesson 1**. Their PDF sources do not establish a contextual textbook title, letter, phoneme or communication sentence: `letter` and `phoneme` are omitted, and `communication_patterns` is an empty array. Topic Vietnamese titles are separately identified as authored translations.
+The topic IDs are `ta1-unit-01` through `ta1-unit-07`. Word IDs use the separate `ta1-uNN-` namespace. The original four topics keep their letter, sound and communication sentences. Unit 5's Food and drinks is an authored descriptive title; Units 6 and 7 retain their existing Lesson 1 titles. The Speaking PDF supplies the letters and communication patterns for Units 5–7, but not phoneme notation.
 
 **Bill** is a name-dictation target, with `audio_text: "Bill"`. It is included in Unit 1, rather than moved to a separate names topic. **Ba** occurs in the supplied communication example only and is not added as a vocabulary target.
 
@@ -35,7 +36,7 @@ In Unit 6, **pen** means **bút mực**, **pencil** means **bút chì**, **bell*
 
 ## Illustration mappings
 
-`illustration_source_id` explicitly identifies the matching existing Flyers word/sense for **21 vocabulary targets**: the original 14 mappings and seven additions for Units 6–7. The English 1 word IDs remain independent learning records. The field supplies a correspondence for deriving the new image catalog; it is not an approval decision.
+`illustration_source_id` explicitly identifies the matching existing Flyers word/sense for **24 vocabulary targets**: the prior 21 mappings plus food-sense mappings for fish, milk and chicken. Chips has no exact Flyers target. The English 1 word IDs remain independent learning records. The field supplies a correspondence for deriving the new image catalog; it is not an approval decision.
 
 Bill, can and bell have `illustration_source_id: null`. A person's portrait cannot establish an unfamiliar proper name, and no exact existing can-noun or bell target is available for reuse. Garden has an exact matching Flyers sense but no approved or candidate illustration in the current catalog. Missing pictures must retain the normal clue fallback.
 
@@ -78,8 +79,23 @@ The catalog fingerprint is the first 20 hexadecimal characters of SHA-256 over i
 
 ## Content verification
 
-`tests/english1-content.test.cjs` covers the supplied unit/word lists, the source-provided sounds and communication sentences, the absence of invented metadata for the PDF units, and four-word sessions through the existing learning core. It also checks name and noun semantics, provenance, the unchanged original English 1 records and IDs, and the original Flyers catalog bytes.
+`tests/english1-content.test.cjs` covers the supplied unit/word lists, the source-provided sounds and communication sentences, the PDF-provided letters, Speaking source page references and absence of invented phonemes, and four-word sessions through the existing learning core. It also checks name and noun semantics, provenance, the unchanged original English 1 records and IDs, and the original Flyers catalog bytes.
 
 ## Historical Unit 8 sessions
 
 Unit 8 now belongs to Tiếng Anh 5. Original English 1 session snapshots, history and unfinished sessions remain unchanged. See `data/english5-units.json` for the moved content.
+
+
+## Semester I Speaking review
+
+Source: `Tài liệu ôn tập Speaking lớp 1 dành cho PH hướng dẫn con tại nhà.pdf`, six pages, SHA-256 `3207a5bdb3ff88a6b071d64863bb41dfaaff7351ab5a7955ce8552038f9c2085`. Catalog field `speaking_source` records this provenance. Each topic's `speaking` array contains three parts with exact PDF page numbers, prompts, expanded model-answer options, and Vietnamese real-life situations (concisely transcribed/adapted).
+
+| Part | Units | Source pages |
+| --- | --- | --- |
+| I – Look and say | 1–4 / 5–7 | 1 / 2 |
+| II – Ask and answer | 1–5 / 6–7 | 3 / 4 |
+| III – Talk about yourself | 1–5 / 6–7 | 5 / 6 |
+
+Unit 5 adds exactly four new spelling targets. Its fish and chicken map to food senses, and milk maps to the drink sense, retaining candidate review scope. Chips has no exact matching Flyers target. Cross-unit examples in Part III are speaking prompts, not new words. The Unit 5 examples expand the supplied sentence pattern; all prior vocabulary records remain byte-equivalent at the JSON-record level.
+
+Speaking is rendered in Library & source under each Unit. Local approved images are shown when available; otherwise parents use real objects or pictures. Fixed English prompts and answers can be listened to using the existing device speech settings. Name placeholders are for parents to personalize without storing the child's name. No Speaking attempt is recorded in spelling history. The content is embedded and available offline; offline speech depends on installed device voices.
